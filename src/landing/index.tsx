@@ -1,2 +1,27 @@
-// Entry point landing page disiapkan untuk implementasi berikutnya.
-export {};
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
+import { Collection } from "./components/Collection";
+import { About } from "./components/About";
+import { Crafted } from "./components/Crafted";
+import { Testimonials } from "./components/Testimonials";
+import { Contact } from "./components/Contact";
+import { Footer } from "./components/Footer";
+import { PageMotion } from "./ui/PageMotion";
+
+export function Landing() {
+  return (
+    <PageMotion>
+      <a className="skip-link" href="#main-content">Lewati ke konten utama</a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Collection />
+        <About />
+        <Crafted />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+    </PageMotion>
+  );
+}

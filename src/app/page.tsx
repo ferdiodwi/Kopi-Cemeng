@@ -1,3 +1,5 @@
+import { Landing } from "@/landing";
+
 export default function Home() {
-  return null;
+  return <Landing />;
 }
