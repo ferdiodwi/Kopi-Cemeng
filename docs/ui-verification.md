@@ -1,5 +1,18 @@
 # Verifikasi UI Kopi Cemeng
 
+## Pembaruan 16 Desember 2026
+
+Pengujian dilakukan pada build production dengan Chrome headless. Ukuran 320, 390, 810, 1024, 1440 dan 1920 px menampilkan font dan gambar lokal tanpa gulir horizontal.
+
+- Tinggi menu pada lebar 390 px turun dari 1.762 px ke 607 px. Tiga kartu tetap sejajar pada tablet. Di ponsel setiap kartu menjadi satu baris.
+- Judul hero muat dua baris pada 320 dan 390 px. Jam buka dan lokasi tampil langsung di bawah konten hero. Navbar dan footer berbagi tulisan merek serif.
+- Animasi hero, pergantian kategori, dan bagian yang baru masuk layar menghormati preferensi pengurangan gerak. Pemeriksaan browser mencakup jumlah animasi hero dan keterlihatan judul pada mode ini.
+- Uji klik saat dialog muncul menemukan tombol tutup tertutup konten yang sedang bergerak. Setelah tombol diposisikan di atas konten, ikon tutup, Escape, tombol kembali dan klik latar berhasil menutup dialog.
+- Peta interaktif diperiksa saat bagian lokasi berada di dalam layar. Tangkapan layar halaman penuh dapat menampilkan alamat pengganti selama iframe belum dimuat.
+- Rasio kontras terakota pada kartu sebesar 7,40 banding 1. Teks sekunder pada kartu sebesar 7,71 banding 1, krem pada hijau sebesar 10,95 banding 1, dan teks pada tombol krem sebesar 13,43 banding 1. Angka ini hanya untuk pasangan warna solid.
+
+## Arsip pemeriksaan sebelum pembaruan
+
 Tanggal: 15 Desember 2026. Acuan visual: varian dark https://shining-platforms-712748.framer.app/. Konten kini mengikuti riset Angkringan Kopi Cemeng Lare Osing serta Maps pengguna; informasi yang belum tersedia ditunda.
 
 ## Hasil teknis
@@ -17,6 +30,8 @@ Masalah pada screenshot pengguna direproduksi di mode dev: CSS global hasil komp
 ## Interaksi yang diperiksa
 
 - PASS: menu mobile terbuka; Escape menutup dan mengembalikan fokus ke tombol.
+- PASS: navbar baru memakai wordmark sans, menu tengah, dan CTA lokasi; indikator aktif mengikuti scroll pada empat bagian navigasi.
+- PASS: menu mobile tertutup saat klik di luar atau resize ke desktop; kembali ke mobile tidak membuka panel secara tidak sengaja. Screenshot panel terbuka tersimpan di `local-mobile-menu.png`.
 - PASS: memilih tautan menu di navigasi mobile menggulir ke bagian tujuan dan menutup menu.
 - PASS: semua anchor yang terlihat pada desktop diklik dan hash tujuan diverifikasi; setiap target tersedia.
 - PASS: tiga kartu Espresso/Joshua/Soto membuka detail yang sesuai; Escape, ikon tutup, dan tombol kembali menutup dialog.
@@ -27,6 +42,7 @@ Masalah pada screenshot pengguna direproduksi di mode dev: CSS global hasil komp
 - PASS: form newsletter dihapus; kontak memakai tautan telepon yang diperiksa tanpa melakukan panggilan.
 - PASS: tautan petunjuk arah dan ulasan memakai CID Maps yang diberikan pengguna, dibuka dalam tab baru.
 - PASS: embed Maps benar-benar terinisialisasi dan lokasi terlihat pada screenshot viewport `local-visit.png`.
+- Susunan lokasi mengikuti gambar referensi terbaru: intro dan tombol outline di kiri, peta besar di kanan, kemudian informasi alamat, telepon, dan jam buka di bawah. Radius peta dan tombol disamakan menjadi 4px, termasuk pada mobile. Pada mobile, intro dan peta tersusun vertikal; informasi kontak tetap terbaca. Warna hijau gelap dan tipografi existing dipertahankan.
 - PASS: Tab pertama mengaktifkan skip link dengan outline terlihat; Enter memindahkan fokus ke main.
 - PASS: reduced motion mematikan smooth scroll; konten tetap tersedia.
 - PASS: tidak ada error runtime atau console error selama pemeriksaan.

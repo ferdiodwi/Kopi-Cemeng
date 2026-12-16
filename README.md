@@ -62,7 +62,7 @@ Harga menu masih `null`, sehingga angka perkiraan tidak ditampilkan. Jika harga 
 
 CSS diimpor melalui root layout dengan urutan `tailwind.css`, `globals.css`, lalu `src/landing/styles.css`. Entry Tailwind dipisahkan dari font dan aturan dasar agar token warna dan font ikut dimuat dalam mode development maupun production.
 
-Foto hero dan cerita mengikuti aset publik referensi Framer, disimpan di `public/assets/photos`, dan ditandai sebagai ilustrasi. Kartu menu memakai ikon kategori sementara foto asli ditunda. Foto kemasan kopi impor dan interior kafe contoh tidak lagi ditampilkan. Font DM Sans dan Instrument Serif disajikan lokal di `public/fonts`. Arah visual dicatat di `DESIGN.md`.
+Foto ilustrasi hero dari referensi Framer tersimpan di `public/assets/photos`. Cerita Jilupat memakai ilustrasi `public/assets/gerobak.svg`. Gambar garis tiap sajian ada di `src/landing/ui/MenuArt.tsx`. Font DM Sans dan Instrument Serif disajikan lokal di `public/fonts`. Arah visual dicatat di `DESIGN.md`.
 
 Kontak menggunakan tautan `tel:` dari nomor listing, tanpa menganggap nomor tersebut terhubung ke WhatsApp. Kunjungan menggunakan embed Maps yang diberikan pengguna serta tautan petunjuk arah. Tidak ada form newsletter atau checkout.
 

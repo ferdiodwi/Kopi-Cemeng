@@ -30,7 +30,7 @@ export const products: Product[] = [
     id: "espresso",
     name: "Espresso",
     categoryLabel: "Kopi",
-    notes: "Secangkir kopi untuk menemani jeda dan obrolan malam.",
+    notes: "Kopi pekat dalam cangkir kecil. Cocok kalau kamu suka rasa kopi yang kuat.",
     price: null,
     category: "coffee",
   },
@@ -38,7 +38,7 @@ export const products: Product[] = [
     id: "joshua",
     name: "Joshua",
     categoryLabel: "Minuman",
-    notes: "Pilihan minuman untuk menemani waktu nongkrongmu.",
+    notes: "Pilihan minuman selain kopi. Tanyakan racikan Joshua malam ini langsung ke angkringan.",
     price: null,
     category: "drinks",
   },
@@ -46,7 +46,7 @@ export const products: Product[] = [
     id: "soto",
     name: "Soto",
     categoryLabel: "Makanan",
-    notes: "Teman makan saat singgah di angkringan malam ini.",
+    notes: "Semangkuk soto hangat untuk mengisi perut saat mampir selepas petang.",
     price: null,
     category: "food",
   },
@@ -57,22 +57,4 @@ export const navigation = [
   { label: "Menu", href: "#menu" },
   { label: "Cerita", href: "#about" },
   { label: "Lokasi", href: "#visit" },
-];
-
-export const eveningSteps = [
-  {
-    number: "01",
-    title: "Mampir selepas petang",
-    description: "Mulai pukul 18.00 WIB, singgah setelah aktivitas seharian atau sebelum melanjutkan malam.",
-  },
-  {
-    number: "02",
-    title: "Pilih teman ngobrolmu",
-    description: "Kopi, minuman, atau makanan. Tanyakan pilihan menu dan harga hari ini langsung di angkringan.",
-  },
-  {
-    number: "03",
-    title: "Nikmati sampai larut",
-    description: "Duduk sebentar dan lanjutkan cerita. Kopi Cemeng buka hingga pukul 02.30 WIB.",
-  },
 ];

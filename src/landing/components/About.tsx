@@ -1,24 +1,19 @@
 import Image from "next/image";
-import { ActionLink } from "../ui/ActionLink";
 import { business } from "../content/site";
 
 export function About() {
   return (
-    <div className="band story-band">
-      <section className="section story" id="about" aria-labelledby="story-heading">
+    <div className="story-band">
+      <section className="wrap section story" id="about" aria-labelledby="story-heading">
         <div className="story-image" data-reveal>
-          <Image src="/assets/photos/pour-over.jpg" alt="Ilustrasi proses penyajian kopi" fill sizes="(max-width: 1199px) 100vw, 600px" />
-          <span className="photo-caption">Foto ilustrasi</span>
+          <Image src="/assets/gerobak.svg" alt="Ilustrasi gerobak angkringan di bawah cahaya bulan" width={560} height={400} />
         </div>
         <div className="story-copy" data-reveal>
           <p className="eyebrow">Cerita Kopi Cemeng</p>
-          <h2 id="story-heading">Berawal dari gerobak, tumbuh bersama cerita.</h2>
-          <p>Kopi Cemeng Lare Osing dirintis pada 2021 oleh pasangan asal Banyuwangi. Awalnya, usaha ini hadir lewat gerobak kecil bernama Jilupat, lalu berkembang menjadi angkringan tempat singgah di Jember.</p>
-          <div className="roast-note">
-            <p className="story-highlight">Sepotong suasana angkringan di tengah malam Jember.</p>
-          </div>
-          <a className="content-note history-source" href={business.historySource} target="_blank" rel="noreferrer">Catatan sejarah: penelitian UIN KHAS Jember, 2023</a>
-          <ActionLink href="#visit">Mampir ke Cemeng</ActionLink>
+          <h2 id="story-heading">Berawal dari <em>gerobak Jilupat.</em></h2>
+          <p>Pada 2021, sepasang perantau asal Banyuwangi mulai berjualan di Jember dengan gerobak kecil bernama Jilupat.</p>
+          <p>Dari gerobak itu tumbuh Kopi Cemeng Lare Osing, angkringan di Sempusari tempat orang mampir selepas petang dan mengobrol sampai lewat tengah malam.</p>
+          <a className="history-source" href={business.historySource} target="_blank" rel="noreferrer">Sumber cerita · UIN KHAS Jember, 2023</a>
         </div>
       </section>
     </div>

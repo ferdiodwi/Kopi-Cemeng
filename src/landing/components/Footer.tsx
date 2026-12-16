@@ -1,27 +1,26 @@
-import { MapPin } from "lucide-react";
-import { business } from "../content/site";
-import { VisitCta } from "./VisitCta";
+import { ArrowUp } from "lucide-react";
+import { Wordmark } from "../ui/Wordmark";
 
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-inner">
-        <VisitCta />
+      <div className="wrap">
         <div className="footer-main">
           <div className="footer-brand">
-            <a href="#home" className="wordmark">Kopi Cemeng</a>
-            <p>{business.name}. Tempat singgah untuk ngopi dan bercerita di Jember.</p>
-            <a className="footer-location" href={business.mapsUrl} target="_blank" rel="noreferrer">
-              <MapPin size={16} aria-hidden="true" /><span>Sempusari, Kaliwates, Jember</span>
-            </a>
+            <a href="#home"><Wordmark /></a>
+            <p>Angkringan Lare Osing · Jember</p>
           </div>
-          <div className="footer-links">
-            <div><h3>Menu</h3><a href="#menu">Pilihan menu</a><a href="#contact">Informasi harga</a><a href="#evening">Malam di Cemeng</a></div>
-            <div><h3>Cerita</h3><a href="#about">Awal mula</a><a href="#notes">Ulasan pengunjung</a><a href="#visit">Lokasi angkringan</a></div>
-            <div><h3>Mampir</h3><span>{business.days}</span><span>{business.hours}</span><a className="phone-link" href={business.phoneHref}>{business.phone}</a></div>
-          </div>
+          <nav className="footer-links" aria-label="Navigasi bawah">
+            <a href="#menu">Pilihan menu</a>
+            <a href="#visit">Lokasi &amp; jam buka</a>
+            <a href="#about">Cerita kami</a>
+            <a href="#notes">Ulasan pengunjung</a>
+          </nav>
         </div>
-        <div className="footer-bottom"><p>© 2026 Kopi Cemeng Lare Osing</p><p>Ngopi santai, cerita sampai larut.</p></div>
+        <div className="footer-bottom">
+          <p>© 2026 Kopi Cemeng Lare Osing</p>
+          <a href="#home">Ke atas <ArrowUp size={15} aria-hidden="true" /></a>
+        </div>
       </div>
     </footer>
   );

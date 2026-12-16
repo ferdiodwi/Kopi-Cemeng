@@ -109,15 +109,32 @@ try {
     await page.goto(baseURL, { waitUntil: "networkidle2" });
     await page.click(".menu-toggle");
     assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "true");
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".mobile-navigation")).opacity === "1");
+    await page.screenshot({ path: `${output}/${development ? "development" : "local"}-mobile-menu.png` });
     await page.keyboard.press("Escape");
     assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "false");
     checks.push("Mobile navigation: opens and closes with Escape");
+    await page.click(".menu-toggle");
+    await page.click(".hero .photo-caption");
+    assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "false");
+    checks.push("Mobile navigation: outside click closes the panel");
+    await page.click(".menu-toggle");
+    await page.setViewport({ width: 1024, height: 844 });
+    await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "false");
+    await page.setViewport({ width: 390, height: 844 });
+    assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "false");
+    checks.push("Mobile navigation: resizing to desktop closes it and it stays closed when returning to mobile");
     await page.click(".menu-toggle");
     await page.click('.mobile-navigation a[href="#menu"]');
     assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "false");
     checks.push("Mobile navigation: anchor scrolls and closes menu");
     await page.setViewport({ width: 1440, height: 1000 });
     await page.goto(baseURL, { waitUntil: "networkidle2" });
+    for (const section of ["menu", "about", "visit", "home"]) {
+      await page.$eval(`#${section}`, (el) => el.scrollIntoView({ behavior: "instant", block: "start" }));
+      await page.waitForFunction((id) => document.querySelector(`.desktop-navigation a[href="#${id}"]`)?.getAttribute("aria-current") === "location", {}, section);
+    }
+    checks.push("Desktop navigation: active link tracks the menu, story, location, and home sections while scrolling");
     const anchors = await page.$$eval('a[href^="#"]', (elements) => elements.map((el) => el.getAttribute("href")));
     for (const href of new Set(anchors)) {
       assert(href.length > 1 && await page.$(href), `Missing anchor target: ${href}`);
@@ -163,7 +180,7 @@ try {
       await page.click(`[data-category="${category}"]`);
       assert.deepEqual(await page.$$eval(".product-card h3", (els) => els.map((el) => el.textContent)), [expectedName]);
     }
-    await page.click(".collection .section-heading-row button");
+    await page.click('[data-category="all"]');
     assert.equal(await page.$$eval(".product-card", (els) => els.length), 3);
     checks.push("Coffee/drinks/food filters show matching menus; show-all button restores all three");
     await page.click(".product-card");
@@ -193,7 +210,12 @@ try {
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.reload({ waitUntil: "networkidle2" });
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), "auto");
-    checks.push("Reduced motion: smooth scrolling disabled and content remains visible");
+    const heroMotion = await page.$eval(".hero", (hero) => ({
+      animations: hero.getAnimations({ subtree: true }).length,
+      opacity: getComputedStyle(hero.querySelector("h1")).opacity,
+    }));
+    assert.deepEqual(heroMotion, { animations: 0, opacity: "1" });
+    checks.push("Reduced motion: smooth scrolling and hero animations disabled, headline visible");
     assert.deepEqual(errors, [], "Browser runtime errors");
     checks.push("No browser runtime errors");
     await writeFile(`${output}/${development ? "development-" : ""}checks.json`, JSON.stringify(checks, null, 2));
