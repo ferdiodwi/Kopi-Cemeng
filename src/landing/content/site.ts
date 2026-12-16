@@ -1,9 +1,12 @@
+const orderMessage = "Halo Kopi Cemeng! ☕\nSaya ingin pesan. Boleh minta daftar menu dan harga hari ini?";
+
 export const business = {
   name: "Angkringan Kopi Cemeng Lare Osing Banyuwangi",
   shortName: "Kopi Cemeng",
   address: "Jl. Hayam Wuruk, Mrapa, Sempusari, Kec. Kaliwates, Kabupaten Jember, Jawa Timur 68136",
-  phone: "0822-3470-4684",
-  phoneHref: "tel:+6282234704684",
+  phone: "0852-3084-2427",
+  phoneHref: "tel:+6285230842427",
+  whatsappUrl: `https://wa.me/6285230842427?text=${encodeURIComponent(orderMessage)}`,
   hours: "18.00–02.30 WIB",
   days: "Setiap hari",
   mapsUrl: "https://www.google.com/maps?cid=7028829213413913528",
@@ -11,7 +14,6 @@ export const business = {
   rating: "4,9",
   reviewCount: 17,
   listingChecked: "Desember 2026",
-  historySource: "https://digilib.uinkhas.ac.id/31695/1/ACHI%20WILFA%20INAYAH_D20191152.pdf#page=73",
 };
 
 export type MenuCategory = "coffee" | "drinks" | "food";
@@ -55,6 +57,6 @@ export const products: Product[] = [
 export const navigation = [
   { label: "Beranda", href: "#home" },
   { label: "Menu", href: "#menu" },
-  { label: "Cerita", href: "#about" },
+  { label: "Cerita Kami", href: "#about" },
   { label: "Lokasi", href: "#visit" },
 ];

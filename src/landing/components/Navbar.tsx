@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { business, navigation } from "../content/site";
 import { Wordmark } from "../ui/Wordmark";
@@ -84,8 +84,19 @@ export function Navbar() {
           ))}
         </div>
         <div className="nav-actions">
-          <a className="navigation-action" href={business.mapsUrl} target="_blank" rel="noreferrer">
-            <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />Petunjuk arah
+          <a
+            className="navigation-action"
+            href={business.whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Pesan Sekarang lewat WhatsApp"
+            onClick={() => setOpen(false)}
+          >
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
+              <path fillRule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.64L1 23.15l1.53-5.6A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.62 14.08l.21.34-.9 3.16 3.28-.86.33.19A9.1 9.1 0 1 0 12 2.9Z" />
+              <path d="M8.2 6.7c-.4 0-.7.15-.97.46-.37.41-1.1 1.14-1.1 2.67 0 1.54 1.14 3.02 1.3 3.23.16.21 2.24 3.48 5.5 4.73 2.7 1.04 3.28.65 3.87.59.59-.05 1.91-.78 2.18-1.54.26-.75.26-1.4.18-1.53-.08-.14-.3-.22-.62-.38l-2.25-1.06c-.3-.11-.51-.16-.73.16l-1.03 1.27c-.18.21-.37.24-.69.08a8.8 8.8 0 0 1-4.12-3.6c-.2-.32 0-.48.14-.64.83-.96.96-1.12.72-1.68l-.99-2.36c-.14-.35-.34-.4-.59-.4Z" transform="translate(.5 .15) scale(.92)" />
+            </svg>
+            <span>Pesan<span className="order-suffix"> Sekarang</span></span>
           </a>
           <button
             ref={toggleRef}
@@ -104,10 +115,7 @@ export function Navbar() {
             <a key={item.href} href={item.href} aria-current={active === item.href ? "location" : undefined}
               onClick={() => setOpen(false)}>{item.label}</a>
           ))}
-          <div className="mobile-menu-footer">
-            <p><span>{business.days}</span><strong>{business.hours}</strong></p>
-            <a className="button" href={business.mapsUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Petunjuk arah</a>
-          </div>
+          <p className="mobile-menu-footer">{business.days} <strong>{business.hours}</strong></p>
         </div>
       </nav>
     </header>

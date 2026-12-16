@@ -39,7 +39,7 @@
   background: var(--button-bg);
   color: var(--button-text);
 }
-.button:hover { background: var(--button-hover); }
+.button:hover, .navigation-action:hover { background: var(--button-hover); }
 .text-link { background: none; border: none; padding: 0; }
 .text-link:hover, .footer-links a:hover, .footer-bottom a:hover, .visit-strip a:hover { color: var(--accent); }
 .button svg, .text-link svg, .visit-map-button svg, .product-arrow, .footer-bottom svg {
@@ -93,13 +93,13 @@
 .desktop-navigation a[aria-current], .mobile-navigation a[aria-current] { color: var(--cream); }
 .desktop-navigation a[aria-current]::after, .categories button[aria-pressed="true"]::after { transform: scaleX(1); }
 .nav-actions { display: flex; justify-content: flex-end; }
-.navigation-action, .visit-map-button {
+.visit-map-button {
   background: transparent;
   border: 1px solid #efdcc287;
   color: var(--button-bg);
 }
 .navigation-action { min-height: 44px; padding: 11px 17px; }
-.navigation-action:hover, .visit-map-button:hover { background-color: var(--button-bg); color: var(--paper); }
+.visit-map-button:hover { background-color: var(--button-bg); color: var(--paper); }
 .menu-toggle, .mobile-navigation { display: none; }
 
 /* Hero */
@@ -142,7 +142,6 @@
 }
 .visit-strip p, .visit-strip a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
 .visit-strip svg { width: 17px; height: 17px; stroke-width: 1.65; color: var(--accent); }
-.photo-caption { margin-left: auto; font-size: 12px; color: var(--muted); }
 
 /* Menu */
 .section-heading-row {
@@ -188,10 +187,10 @@
   color: var(--accent);
   transition: transform .5s var(--ease);
 }
-.content-note, .history-source { color: var(--muted); font-size: 14px; }
+.content-note { color: var(--muted); font-size: 14px; }
 .collection .content-note { margin-top: 20px; }
-.content-note a, .history-source, .visit-detail a { text-decoration: underline; text-underline-offset: 4px; }
-.content-note a:hover, .history-source:hover, .visit-detail a:hover { color: var(--cream); }
+.content-note a, .visit-detail a { text-decoration: underline; text-underline-offset: 4px; }
+.content-note a:hover, .visit-detail a:hover { color: var(--cream); }
 body:has(.product-dialog[open]) { overflow: hidden; }
 .product-dialog {
   position: fixed;
@@ -226,13 +225,12 @@ body:has(.product-dialog[open]) { overflow: hidden; }
 .menu-contact { width: 100%; }
 
 /* Cerita dan ulasan */
-.story-band { background: var(--surface); }
+.story-band, .visit-band { background: var(--surface); }
 .story { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(36px, 6vw, 94px); }
 .story-image { border-radius: 4px; overflow: hidden; }
 .story-image img { width: 100%; height: auto; display: block; }
 .story-copy h2 em, .visit h2 em { display: block; }
 .story-copy > p:not(.eyebrow) { max-width: 51ch; margin-top: 18px; color: #d1cdc2; font-size: 16px; line-height: 1.7; }
-.history-source { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; font-size: 13px; }
 .review-summary { display: flex; gap: 26px; align-items: center; padding-block: 34px; }
 .review-score { font: 54px/1 "Instrument Serif", serif; color: var(--button-bg); }
 .review-score span { font-size: 26px; color: var(--muted); }
@@ -240,7 +238,6 @@ body:has(.product-dialog[open]) { overflow: hidden; }
 .reviews-link { margin-left: auto; }
 
 /* Kunjungan */
-.visit-band { background: var(--green); }
 .visit-main { display: grid; grid-template-columns: 1fr 1.85fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
 .visit-map { position: relative; height: clamp(300px, 26vw, 380px); overflow: hidden; border-radius: 4px; background: var(--surface); }
 .visit-map div { display: grid; place-content: center; justify-items: center; gap: 10px; height: 100%; color: var(--muted); }
@@ -281,9 +278,11 @@ body:has(.product-dialog[open]) { overflow: hidden; }
   .visit-main { grid-template-columns: 1fr 1.45fr; }
 }
 @media (max-width: 809px) {
-  .navigation { grid-template-columns: 1fr auto; min-height: 66px; }
-  .wordmark { font-size: 30px; }
-  .desktop-navigation, .navigation-action { display: none; }
+  .navigation { grid-template-columns: 1fr auto; min-height: 66px; gap: 10px; }
+  .wordmark { font-size: clamp(26px, 8vw, 30px); }
+  .desktop-navigation, .order-suffix { display: none; }
+  .nav-actions { gap: 8px; }
+  .navigation-action { padding: 10px 12px; gap: 6px; font-size: 13px; }
   .menu-toggle { display: grid; margin-right: -8px; }
   .mobile-navigation:not([hidden]) {
     position: absolute;
@@ -298,10 +297,8 @@ body:has(.product-dialog[open]) { overflow: hidden; }
     overscroll-behavior: contain;
   }
   .mobile-navigation > a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 18px; }
-  .mobile-menu-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; }
-  .mobile-menu-footer p { display: grid; font-size: 13px; }
-  .mobile-menu-footer p span { color: var(--muted); }
-  .mobile-menu-footer .button { padding-inline: 14px; font-size: 13px; }
+  .mobile-menu-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; color: var(--muted); }
+  .mobile-menu-footer strong { color: var(--cream); font-weight: 500; }
   .hero-inner { min-height: clamp(490px, 70svh, 640px); }
   .hero h1 { font-size: clamp(42px, 9vw, 62px); }
   .visit-strip { gap: 16px; font-size: 13px; }
@@ -331,7 +328,6 @@ body:has(.product-dialog[open]) { overflow: hidden; }
   .visit-strip { display: grid; gap: 0; position: relative; padding-block: 15px 10px; }
   .visit-strip p { min-height: 30px; }
   .visit-strip a { width: fit-content; }
-  .photo-caption { position: absolute; right: 0; bottom: 24px; font-size: 11px; }
   .section-heading-row { display: block; margin-bottom: 18px; }
   .section h2 { font-size: clamp(36px, 9vw, 46px); }
   .categories { margin-top: 15px; justify-content: space-between; max-width: 380px; gap: 6px; border-bottom: 1px solid var(--line); }
@@ -355,8 +351,6 @@ body:has(.product-dialog[open]) { overflow: hidden; }
   .footer-bottom { margin-top: 20px; gap: 8px; font-size: 12px; }
 }
 @media (max-width: 365px) {
-  .photo-caption { bottom: 12px; }
-  .visit-strip { padding-bottom: 30px; }
   .hero-actions { font-size: 13px; }
   .hero-actions .button { padding-inline: 12px; }
   .hero .eyebrow { font-size: 10px; }

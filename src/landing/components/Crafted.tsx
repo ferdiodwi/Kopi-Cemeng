@@ -8,7 +8,6 @@ export function Crafted() {
       <a href={business.mapsUrl} target="_blank" rel="noreferrer">
         <MapPin aria-hidden="true" />Sempusari, Kaliwates, Jember
       </a>
-      <span className="photo-caption">Foto ilustrasi</span>
     </div>
   );
 }

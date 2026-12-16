@@ -64,7 +64,7 @@ CSS diimpor melalui root layout dengan urutan `tailwind.css`, `globals.css`, lal
 
 Foto ilustrasi hero dari referensi Framer tersimpan di `public/assets/photos`. Cerita Jilupat memakai ilustrasi `public/assets/gerobak.svg`. Gambar garis tiap sajian ada di `src/landing/ui/MenuArt.tsx`. Font DM Sans dan Instrument Serif disajikan lokal di `public/fonts`. Arah visual dicatat di `DESIGN.md`.
 
-Kontak menggunakan tautan `tel:` dari nomor listing, tanpa menganggap nomor tersebut terhubung ke WhatsApp. Kunjungan menggunakan embed Maps yang diberikan pengguna serta tautan petunjuk arah. Tidak ada form newsletter atau checkout.
+Tombol pemesanan di navbar membuka WhatsApp di nomor 0852-3084-2427 dengan draf pesan. Semua tautan telepon memakai nomor yang sama sesuai arahan pengguna. Bagian lokasi memuat peta dan tautan Google Maps.
 
 ## Verifikasi dan production
 

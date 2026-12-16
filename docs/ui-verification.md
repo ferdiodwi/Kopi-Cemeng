@@ -9,7 +9,7 @@ Pengujian dilakukan pada build production dengan Chrome headless. Ukuran 320, 39
 - Animasi hero, pergantian kategori, dan bagian yang baru masuk layar menghormati preferensi pengurangan gerak. Pemeriksaan browser mencakup jumlah animasi hero dan keterlihatan judul pada mode ini.
 - Uji klik saat dialog muncul menemukan tombol tutup tertutup konten yang sedang bergerak. Setelah tombol diposisikan di atas konten, ikon tutup, Escape, tombol kembali dan klik latar berhasil menutup dialog.
 - Peta interaktif diperiksa saat bagian lokasi berada di dalam layar. Tangkapan layar halaman penuh dapat menampilkan alamat pengganti selama iframe belum dimuat.
-- Rasio kontras terakota pada kartu sebesar 7,40 banding 1. Teks sekunder pada kartu sebesar 7,71 banding 1, krem pada hijau sebesar 10,95 banding 1, dan teks pada tombol krem sebesar 13,43 banding 1. Angka ini hanya untuk pasangan warna solid.
+- Rasio kontras terakota pada kartu sebesar 7,40 banding 1. Teks sekunder pada kartu sebesar 7,71 banding 1, krem pada latar Cerita dan Lokasi sebesar 14,17 banding 1, dan teks pada tombol krem sebesar 13,43 banding 1. Angka ini hanya untuk pasangan warna solid.
 
 ## Arsip pemeriksaan sebelum pembaruan
 

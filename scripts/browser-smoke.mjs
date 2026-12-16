@@ -90,6 +90,19 @@ try {
     await page.screenshot({ path: `${output}/${prefix}.png`, fullPage: true });
     if (width >= 1440) await page.screenshot({ path: `${output}/${prefix}-hero.png` });
     if (!reference) {
+      const order = await page.$eval(".navigation-action", (link) => {
+        const { x, y, width, height } = link.getBoundingClientRect();
+        return {
+          href: link.href,
+          label: link.innerText.trim(),
+          reachable: link.contains(document.elementFromPoint(x + width / 2, y + height / 2)),
+        };
+      });
+      const whatsapp = new URL(order.href);
+      assert.equal(whatsapp.origin + whatsapp.pathname, "https://wa.me/6285230842427");
+      assert.match(whatsapp.searchParams.get("text"), /Kopi Cemeng.*menu dan harga/s);
+      assert.equal(order.label, width < 810 ? "Pesan" : "Pesan Sekarang");
+      assert(order.reachable, `WhatsApp button obscured at ${width}px`);
       assert(measurements.scrollWidth <= width, `Horizontal overflow at ${width}px`);
       assert.deepEqual(measurements.brokenImages, [], `Broken images at ${width}px`);
       assert.equal(measurements.theme.background, "rgb(23, 23, 19)", `Dark background missing at ${width}px`);
@@ -105,6 +118,7 @@ try {
     console.log(`${prefix}: ${measurements.scrollWidth}px scroll width`);
   }
   if (!reference) {
+    checks.push("Navbar: WhatsApp number, message, label and clickable area checked at every width");
     await page.setViewport({ width: 390, height: 844 });
     await page.goto(baseURL, { waitUntil: "networkidle2" });
     await page.click(".menu-toggle");
@@ -115,7 +129,7 @@ try {
     assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "false");
     checks.push("Mobile navigation: opens and closes with Escape");
     await page.click(".menu-toggle");
-    await page.click(".hero .photo-caption");
+    await page.click(".visit-strip p");
     assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "false");
     checks.push("Mobile navigation: outside click closes the panel");
     await page.click(".menu-toggle");
@@ -159,7 +173,8 @@ try {
     assert.match(bodyText, /Sempusari/);
     assert.match(bodyText, /18\.00–02\.30 WIB/);
     assert.match(bodyText, /17 ulasan/);
-    assert.match(bodyText, /0822-3470-4684/);
+    assert.match(bodyText, /0852-3084-2427/);
+    assert.doesNotMatch(bodyText, /0822-3470-4684|Sumber cerita/);
     assert.equal(await page.$(".newsletter-form"), null);
     assert.equal(await page.$(".testimonial"), null);
     checks.push("Research content: three sourced menus, business history, current Maps hours/contact, no invented prices or reviews");
@@ -169,7 +184,7 @@ try {
       await page.waitForSelector(".product-dialog[open]");
       assert.equal(await page.$eval("#product-dialog-title", (el) => el.textContent), expected);
       assert.equal(await page.$(".dialog-copy strong"), null, "Unverified prices must remain hidden");
-      assert.equal(await page.$eval(".menu-contact", (el) => el.getAttribute("href")), "tel:+6282234704684");
+      assert.equal(await page.$eval(".menu-contact", (el) => el.getAttribute("href")), "tel:+6285230842427");
       if (index === 0) await page.keyboard.press("Escape");
       else if (index === 1) await page.click(".dialog-close");
       else await page.click(".dialog-copy .text-link");
@@ -189,7 +204,7 @@ try {
     assert.equal(await page.$(".product-dialog[open]"), null);
     checks.push("Product dialog: backdrop click closes it");
     const telephoneLinks = await page.$$eval(".phone-link", (els) => els.map((el) => el.getAttribute("href")));
-    assert(telephoneLinks.length >= 2 && telephoneLinks.every((href) => href === "tel:+6282234704684"));
+    assert(telephoneLinks.length >= 2 && telephoneLinks.every((href) => href === "tel:+6285230842427"));
     const mapLinks = await page.$$eval(".directions-link, .reviews-link", (els) => els.map((el) => ({ href: el.getAttribute("href"), target: el.getAttribute("target") })));
     assert(mapLinks.length >= 2 && mapLinks.every((link) => link.href === "https://www.google.com/maps?cid=7028829213413913528" && link.target === "_blank"));
     const embed = await page.$eval(".visit-map iframe", (el) => ({ src: el.src, title: el.title, width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height }));

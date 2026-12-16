@@ -4,7 +4,7 @@ Halaman ini memperkenalkan Angkringan Kopi Cemeng Lare Osing kepada calon pengun
 
 ## Identitas visual
 
-- Permukaan arang `#171713` dan `#22221d` mendukung suasana malam. Latar hijau `#29382f` menandai lokasi. Footer memakai `#11110e`.
+- Latar utama memakai `#171713`. Bagian Cerita dan Lokasi memakai warna arang yang sama, `#22221d`. Footer memakai `#11110e`.
 - Teks utama krem `#f5f1e8` dan tombol hangat `#efdcc2` kontras dengan latar. Aksen terakota `#e3a27d` terbatas pada label, gambar garis, dan penanda aktif.
 - Instrument Serif dengan penekanan miring menyatukan judul dan tulisan merek di navbar serta footer. DM Sans dipakai untuk paragraf, jam dan kontrol.
 - Batas isi 1160 px dan margin adaptif menjaga posisi judul sejajar dengan navigasi. Radius tombol, kartu, dialog, peta dan ilustrasi sama, 4 px.
@@ -15,7 +15,7 @@ Halaman ini memperkenalkan Angkringan Kopi Cemeng Lare Osing kepada calon pengun
 1. Navbar menandai bagian yang sedang dibaca. Panel di bawah 810 px bisa ditutup dengan Escape, sentuhan di luar, atau saat berpindah ke layar lebar.
 2. Foto ilustrasi hero digeser ke kanan di desktop. Lapisan gelap membantu keterbacaan judul. Jam buka dan lokasi menggantikan tiga langkah kunjungan supaya informasi praktis terlihat sejak awal.
 3. Filter dekat dengan menu. Tiga kartu sejajar di tablet dan desktop, lalu bertumpuk sebagai baris ringkas pada lebar 680 px ke bawah. Gambar garis membedakan sajian tanpa memerlukan foto asli.
-4. Ilustrasi gerobak menemani sejarah Jilupat. Gambar ini interpretasi visual, bukan dokumentasi bentuk gerobak asli. Tautan penelitian menyertai cerita.
+4. Ilustrasi gerobak menemani sejarah Jilupat. Gambar ini interpretasi visual, bukan dokumentasi bentuk gerobak asli. Sumber penelitian disimpan dalam catatan riset.
 5. Ringkasan ulasan bertanggal mendahului lokasi. Peta berada di kanan, dengan tombol Google Maps di kiri yang tetap tersedia selama peta dimuat. Alamat, jam dan telepon berada di bawahnya. Di ponsel peta mengikuti tombol.
 6. Footer berisi dua kolom tautan dan pintasan kembali ke atas.
 
@@ -23,4 +23,4 @@ Halaman ini memperkenalkan Angkringan Kopi Cemeng Lare Osing kepada calon pengun
 
 ENERGY 2 / RHYTHM 3 / MOTION 2. Foto dan teks hero muncul bertahap. GSAP menampilkan bagian di bawah layar satu kali saat masuk area pandang. Perubahan filter dan dialog diberi transisi singkat. Preferensi pengurangan gerak mematikan animasi dan pengguliran halus.
 
-Informasi usaha mengikuti [catatan riset](docs/content-research.md). Harga disimpan sebagai `null` sampai ada data asli dalam rupiah. Tautan telepon memakai nomor listing. Ulasan, akun sosial dan promosi memerlukan data asli.
+Informasi usaha mengikuti [catatan riset](docs/content-research.md). Harga disimpan sebagai `null` sampai ada data asli dalam rupiah. Telepon dan WhatsApp memakai nomor 0852-3084-2427 yang diberikan pengguna. Ulasan, akun sosial dan promosi memerlukan data asli.

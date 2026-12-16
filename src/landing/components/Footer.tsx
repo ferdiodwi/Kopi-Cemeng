@@ -13,7 +13,7 @@ export function Footer() {
           <nav className="footer-links" aria-label="Navigasi bawah">
             <a href="#menu">Pilihan menu</a>
             <a href="#visit">Lokasi &amp; jam buka</a>
-            <a href="#about">Cerita kami</a>
+            <a href="#about">Cerita Kami</a>
             <a href="#notes">Ulasan pengunjung</a>
           </nav>
         </div>

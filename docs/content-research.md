@@ -1,5 +1,7 @@
 # Riset konten Angkringan Kopi Cemeng Lare Osing
 
+Nomor kontak pada website telah diperbarui menjadi 0852-3084-2427 untuk telepon dan WhatsApp sesuai arahan pengguna. Data listing di bawah dipertahankan sebagai catatan riset awal. Atribusi penelitian disimpan di dokumen ini dan dihapus dari tampilan halaman sesuai permintaan pengguna.
+
 Tanggal pemeriksaan: 15 Desember 2026. Temuan yang tersedia telah diterapkan pada konten landing page sesuai instruksi pengguna. Data yang belum tersedia tidak menghalangi implementasi.
 
 ## Profil dari Maps yang diberikan pengguna
