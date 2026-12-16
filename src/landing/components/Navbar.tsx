@@ -9,6 +9,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
   const headerRef = useRef<HTMLElement>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -19,6 +20,7 @@ export function Navbar() {
     }));
     const updateActiveSection = () => {
       frame = 0;
+      headerRef.current?.classList.toggle("is-compact", window.scrollY > 48);
       const threshold = Math.max((headerRef.current?.offsetHeight ?? 80) + 48, window.innerHeight / 3);
       let current = navigation[0].href;
       for (const section of sections) {
@@ -43,6 +45,20 @@ export function Navbar() {
       window.removeEventListener("resize", scheduleUpdate);
     };
   }, []);
+
+  useEffect(() => {
+    const links = linksRef.current;
+    const current = links?.querySelector<HTMLElement>("[aria-current]");
+    if (!links || !current) return;
+    const positionLine = () => {
+      links.style.setProperty("--line-left", current.offsetLeft + "px");
+      links.style.setProperty("--line-width", current.offsetWidth + "px");
+    };
+    positionLine();
+    const observer = new ResizeObserver(positionLine);
+    observer.observe(links);
+    return () => observer.disconnect();
+  }, [active]);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -78,7 +94,7 @@ export function Navbar() {
         <a className="nav-brand" href="#home" onClick={() => setOpen(false)}>
           <Wordmark />
         </a>
-        <div className="desktop-navigation">
+        <div className="desktop-navigation" ref={linksRef}>
           {navigation.map((item) => (
             <a key={item.href} href={item.href} aria-current={active === item.href ? "location" : undefined}>{item.label}</a>
           ))}

@@ -59,7 +59,7 @@ try {
     if (!reference) {
       await page.waitForFunction(() => [...document.images].every((img) => img.complete && img.naturalWidth > 0), { timeout: 30000 });
     }
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    await new Promise((resolve) => setTimeout(resolve, 1300));
     const measurements = await page.evaluate(() => ({
       width: innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -142,13 +142,44 @@ try {
     await page.click('.mobile-navigation a[href="#menu"]');
     assert.equal(await page.$eval(".menu-toggle", (el) => el.getAttribute("aria-expanded")), "false");
     checks.push("Mobile navigation: anchor scrolls and closes menu");
+    await page.waitForFunction(() => location.hash === "#menu" && Math.abs(document.querySelector("#menu").getBoundingClientRect().top - 84) < 2);
+    await page.click(".product-card");
+    await page.waitForSelector(".product-dialog[open]");
+    await page.$eval(".product-dialog", (el) => Promise.all(el.getAnimations().map(animation => animation.finished)));
+    assert(Math.abs(await page.$eval(".product-dialog", (el) => el.getBoundingClientRect().bottom - innerHeight)) < 2);
+    await page.keyboard.press("Escape");
+    checks.push("Mobile product details open as a bottom sheet");
+    await page.click(".menu-toggle");
+    await page.click('.mobile-navigation a[href="#suasana"]');
+    await page.waitForFunction(() => location.hash === "#suasana" && Math.abs(document.querySelector("#suasana").getBoundingClientRect().top - 84) < 2);
+    await page.waitForFunction(() => getComputedStyle(document.querySelector(".gallery-item")).clipPath === "none");
+    await page.click(".gallery-item");
+    await page.waitForSelector(".gallery-dialog[open]");
+    await page.keyboard.press("ArrowLeft");
+    assert.equal(await page.$eval(".gallery-controls p", (el) => el.textContent), "3 / 3");
+    await page.keyboard.press("ArrowRight");
+    await page.click(".gallery-controls button:last-child");
+    assert.equal(await page.$eval(".gallery-controls p", (el) => el.textContent), "2 / 3");
+    await page.waitForFunction(() => document.querySelector(".gallery-view img")?.naturalWidth > 0);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.evaluate(() => document.activeElement === document.querySelector(".gallery-item")), true);
+    checks.push("Gallery: mobile navigation, enlarged image, arrow keys, wraparound, buttons and focus return");
     await page.setViewport({ width: 1440, height: 1000 });
     await page.goto(baseURL, { waitUntil: "networkidle2" });
-    for (const section of ["menu", "about", "visit", "home"]) {
+    await page.$eval("#about", (el) => el.scrollIntoView({ behavior: "instant" }));
+    await page.waitForFunction(() => {
+      const moon = document.querySelector(".cart-moon");
+      const lamp = document.querySelector(".cart-lamp");
+      return new DOMMatrix(getComputedStyle(moon).transform).f > 0 && Number(getComputedStyle(lamp).opacity) < 1;
+    }, { timeout: 4000 });
+    await page.waitForFunction(() => [...document.querySelectorAll(".cart-lamp")].every((lamp) => getComputedStyle(lamp).opacity === "1"));
+    assert.equal(await page.$eval(".site-header", (el) => el.classList.contains("is-compact")), true);
+    checks.push("Story: moon rises, lamps turn on and navbar compacts on scroll");
+    for (const section of ["menu", "about", "suasana", "visit", "home"]) {
       await page.$eval(`#${section}`, (el) => el.scrollIntoView({ behavior: "instant", block: "start" }));
       await page.waitForFunction((id) => document.querySelector(`.desktop-navigation a[href="#${id}"]`)?.getAttribute("aria-current") === "location", {}, section);
     }
-    checks.push("Desktop navigation: active link tracks the menu, story, location, and home sections while scrolling");
+    checks.push("Desktop navigation: active link tracks menu, story, gallery, location and home on scroll");
     const anchors = await page.$$eval('a[href^="#"]', (elements) => elements.map((el) => el.getAttribute("href")));
     for (const href of new Set(anchors)) {
       assert(href.length > 1 && await page.$(href), `Missing anchor target: ${href}`);
@@ -230,7 +261,11 @@ try {
       opacity: getComputedStyle(hero.querySelector("h1")).opacity,
     }));
     assert.deepEqual(heroMotion, { animations: 0, opacity: "1" });
-    checks.push("Reduced motion: smooth scrolling and hero animations disabled, headline visible");
+    await page.$eval("#about", (el) => el.scrollIntoView());
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await page.$eval(".cart-moon", (el) => getComputedStyle(el).transform), "none");
+    assert.equal(await page.$eval(".gallery-item", (el) => getComputedStyle(el).clipPath), "none");
+    checks.push("Reduced motion: smooth scrolling, hero, cart and gallery animations disabled");
     assert.deepEqual(errors, [], "Browser runtime errors");
     checks.push("No browser runtime errors");
     await writeFile(`${output}/${development ? "development-" : ""}checks.json`, JSON.stringify(checks, null, 2));

@@ -58,5 +58,6 @@ export const navigation = [
   { label: "Beranda", href: "#home" },
   { label: "Menu", href: "#menu" },
   { label: "Cerita Kami", href: "#about" },
+  { label: "Suasana", href: "#suasana" },
   { label: "Lokasi", href: "#visit" },
 ];

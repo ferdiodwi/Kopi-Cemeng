@@ -16,11 +16,12 @@ Halaman ini memperkenalkan Angkringan Kopi Cemeng Lare Osing kepada calon pengun
 2. Foto ilustrasi hero digeser ke kanan di desktop. Lapisan gelap membantu keterbacaan judul. Jam buka dan lokasi menggantikan tiga langkah kunjungan supaya informasi praktis terlihat sejak awal.
 3. Filter dekat dengan menu. Tiga kartu sejajar di tablet dan desktop, lalu bertumpuk sebagai baris ringkas pada lebar 680 px ke bawah. Gambar garis membedakan sajian tanpa memerlukan foto asli.
 4. Ilustrasi gerobak menemani sejarah Jilupat. Gambar ini interpretasi visual, bukan dokumentasi bentuk gerobak asli. Sumber penelitian disimpan dalam catatan riset.
-5. Ringkasan ulasan bertanggal mendahului lokasi. Peta berada di kanan, dengan tombol Google Maps di kiri yang tetap tersedia selama peta dimuat. Alamat, jam dan telepon berada di bawahnya. Di ponsel peta mengikuti tombol.
-6. Footer berisi dua kolom tautan dan pintasan kembali ke atas.
+5. Galeri Suasana memakai tiga foto ilustrasi sementara. Foto utama ada di tengah pada layar lebar dan di atas pada ponsel. Pengunjung dapat memperbesar gambar, berpindah dengan tombol panah, dan menutup galeri dengan Escape.
+6. Ringkasan ulasan bertanggal mendahului lokasi. Peta berada di kanan, dengan tombol Google Maps di kiri yang tetap tersedia selama peta dimuat. Alamat, jam dan telepon berada di bawahnya. Di ponsel peta mengikuti tombol.
+7. Footer berisi dua kolom tautan dan pintasan kembali ke atas.
 
 ## Gerak dan konten
 
-ENERGY 2 / RHYTHM 3 / MOTION 2. Foto dan teks hero muncul bertahap. GSAP menampilkan bagian di bawah layar satu kali saat masuk area pandang. Perubahan filter dan dialog diberi transisi singkat. Preferensi pengurangan gerak mematikan animasi dan pengguliran halus.
+Judul hero muncul per baris. Di layar lebar, peramban yang mendukung animasi berbasis gulir menggerakkan foto hero dan galeri mengikuti posisi halaman. GSAP menggambar ikon sajian, menggeser kartu saat filter berubah, dan menghidupkan ilustrasi Jilupat saat pertama terlihat. Di ponsel, detail menu terbuka dari bawah. Preferensi pengurangan gerak mematikan animasi dan pengguliran halus.
 
 Informasi usaha mengikuti [catatan riset](docs/content-research.md). Harga disimpan sebagai `null` sampai ada data asli dalam rupiah. Telepon dan WhatsApp memakai nomor 0852-3084-2427 yang diberikan pengguna. Ulasan, akun sosial dan promosi memerlukan data asli.

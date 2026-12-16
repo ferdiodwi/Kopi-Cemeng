@@ -2,7 +2,7 @@
 
 Landing page Angkringan Kopi Cemeng Lare Osing memakai struktur dan teknologi Livion Coffee. UI mengikuti [referensi Framer](https://shining-platforms-712748.framer.app/) dengan tema dark dan teks Bahasa Indonesia. Konten usaha mengikuti riset serta listing Google Maps yang diberikan pengguna.
 
-Halaman mencakup hero, menu Espresso/Joshua/Soto, cerita awal usaha, ajakan berkunjung malam, ringkasan rating Maps, lokasi, kontak telepon, dan footer. Menu mobile, filter kategori, dan modal detail berfungsi tanpa layanan backend.
+Halaman mencakup hero, menu Espresso/Joshua/Soto, cerita awal usaha, galeri Suasana, ringkasan rating Maps, lokasi, kontak telepon, dan footer. Navigasi, filter kategori, detail menu, dan galeri berfungsi tanpa layanan backend.
 
 ## Teknologi
 
@@ -62,7 +62,7 @@ Harga menu masih `null`, sehingga angka perkiraan tidak ditampilkan. Jika harga 
 
 CSS diimpor melalui root layout dengan urutan `tailwind.css`, `globals.css`, lalu `src/landing/styles.css`. Entry Tailwind dipisahkan dari font dan aturan dasar agar token warna dan font ikut dimuat dalam mode development maupun production.
 
-Foto ilustrasi hero dari referensi Framer tersimpan di `public/assets/photos`. Cerita Jilupat memakai ilustrasi `public/assets/gerobak.svg`. Gambar garis tiap sajian ada di `src/landing/ui/MenuArt.tsx`. Font DM Sans dan Instrument Serif disajikan lokal di `public/fonts`. Arah visual dicatat di `DESIGN.md`.
+Foto ilustrasi hero dan galeri tersimpan di `public/assets/photos`. Setelah foto asli tersedia, perbarui daftar gambar, deskripsi, dan label galeri di `src/landing/components/Atmosphere.tsx`. Ilustrasi Jilupat dan gambar garis tiap sajian ada di `src/landing/ui/CartScene.tsx` dan `src/landing/ui/MenuArt.tsx`. Font DM Sans dan Instrument Serif disajikan lokal di `public/fonts`. Arah visual dicatat di `DESIGN.md`.
 
 Tombol pemesanan di navbar membuka WhatsApp di nomor 0852-3084-2427 dengan draf pesan. Semua tautan telepon memakai nomor yang sama sesuai arahan pengguna. Bagian lokasi memuat peta dan tautan Google Maps.
 

@@ -14,13 +14,13 @@ export function Contact() {
               Buka Google Maps <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
-          <div className="visit-map">
+          <div className="visit-map" data-reveal>
             <div aria-hidden="true"><MapPin />Jl. Hayam Wuruk, Sempusari</div>
             <iframe src={business.mapsEmbedUrl} title="Lokasi Angkringan Kopi Cemeng Lare Osing di Google Maps"
               width="600" height="450" loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           </div>
         </div>
-        <div className="visit-details">
+        <div className="visit-details" data-reveal>
           <div className="visit-detail">
             <h3>Alamat</h3>
             <address>{business.address}</address>

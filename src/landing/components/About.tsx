@@ -1,11 +1,11 @@
-import Image from "next/image";
+import { CartScene } from "../ui/CartScene";
 
 export function About() {
   return (
     <div className="story-band">
       <section className="wrap section story" id="about" aria-labelledby="story-heading">
         <div className="story-image" data-reveal>
-          <Image src="/assets/gerobak.svg" alt="Ilustrasi gerobak angkringan di bawah cahaya bulan" width={560} height={400} />
+          <CartScene />
         </div>
         <div className="story-copy" data-reveal>
           <p className="eyebrow">Cerita Kami</p>
