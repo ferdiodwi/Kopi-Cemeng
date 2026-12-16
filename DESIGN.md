@@ -22,6 +22,8 @@ Halaman ini memperkenalkan Angkringan Kopi Cemeng Lare Osing kepada calon pengun
 
 ## Gerak dan konten
 
-Judul hero muncul per baris. Di layar lebar, peramban yang mendukung animasi berbasis gulir menggerakkan foto hero dan galeri mengikuti posisi halaman. GSAP menggambar ikon sajian, menggeser kartu saat filter berubah, dan menghidupkan ilustrasi Jilupat saat pertama terlihat. Di ponsel, detail menu terbuka dari bawah. Preferensi pengurangan gerak mematikan animasi dan pengguliran halus.
+Foto hero terbuka dari tengah cangkir. Judul naik per kata, lalu garis di bawah kata terakhir tergambar. Di layar lebar, peramban yang mendukung animasi berbasis gulir menggerakkan foto hero dan galeri mengikuti posisi halaman.
+
+Garis tembaga menyapu isi kartu menu dari kiri ke kanan saat menu pertama terlihat dan ketika kategori berubah. Kartu tetap di tempatnya. Ikon berubah warna saat disorot. Foto galeri menyebar dari tengah. Di Cerita Kami, gerobak Jilupat meluncur masuk saat langit senja beralih ke malam. Adegan diputar lagi setelah ilustrasi keluar sepenuhnya dari layar dan masuk kembali. Di ponsel, detail menu terbuka dari bawah. Preferensi pengurangan gerak mematikan animasi dan pengguliran halus.
 
 Informasi usaha mengikuti [catatan riset](docs/content-research.md). Harga disimpan sebagai `null` sampai ada data asli dalam rupiah. Telepon dan WhatsApp memakai nomor 0852-3084-2427 yang diberikan pengguna. Ulasan, akun sosial dan promosi memerlukan data asli.
