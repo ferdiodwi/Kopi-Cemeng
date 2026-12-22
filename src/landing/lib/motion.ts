@@ -83,7 +83,7 @@ function revealSection(target: Element) {
   });
 }
 
-export function usePageMotion(root: RefObject<HTMLDivElement | null>) {
+export function useLandingMotion(root: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const element = root.current;
     if (!element || !("IntersectionObserver" in window)) return;
