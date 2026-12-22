@@ -1,5 +1,13 @@
 # Verifikasi UI Kopi Cemeng
 
+## Pembaruan 23 Desember 2026
+
+Daftar dari lima poster menggantikan tiga contoh menu pada versi 16 Desember. Pengujian produksi di Chrome mencakup 320, 390, 810, 1024, 1440, dan 1920 piksel. Semua gambar dimuat dan harga tetap terlihat di dalam baris.
+
+- Pemeriksaan isi mencakup 68 pilihan unik dalam sembilan kelompok, seluruh nominal rupiah, serta filter 34 kopi, 19 minuman lain, dan 15 makanan.
+- Pencarian V60, Taro Latte, dan Mix Platter membuka detail dengan harga yang sesuai. Pengujian memeriksa nama sajian dan nomor tujuan di tautan WhatsApp tanpa mengirim pesan.
+- Sapuan tembaga tetap datar dan nonaktif ketika pengguna memilih pengurangan gerak.
+
 ## Pembaruan 16 Desember 2026
 
 Pengujian dilakukan pada build production dengan Chrome headless. Ukuran 320, 390, 810, 1024, 1440 dan 1920 px menampilkan font dan gambar lokal tanpa gulir horizontal.

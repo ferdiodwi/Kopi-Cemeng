@@ -27,33 +27,6 @@ export type Product = {
   category: MenuCategory;
 };
 
-export const products: Product[] = [
-  {
-    id: "espresso",
-    name: "Espresso",
-    categoryLabel: "Kopi",
-    notes: "Kopi pekat dalam cangkir kecil. Cocok kalau kamu suka rasa kopi yang kuat.",
-    price: null,
-    category: "coffee",
-  },
-  {
-    id: "joshua",
-    name: "Joshua",
-    categoryLabel: "Minuman",
-    notes: "Pilihan minuman selain kopi. Tanyakan racikan Joshua malam ini langsung ke angkringan.",
-    price: null,
-    category: "drinks",
-  },
-  {
-    id: "soto",
-    name: "Soto",
-    categoryLabel: "Makanan",
-    notes: "Semangkuk soto hangat untuk mengisi perut saat mampir selepas petang.",
-    price: null,
-    category: "food",
-  },
-];
-
 export const navigation = [
   { label: "Beranda", href: "#home" },
   { label: "Menu", href: "#menu" },

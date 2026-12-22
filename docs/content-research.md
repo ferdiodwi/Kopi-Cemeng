@@ -55,9 +55,12 @@ Bahasa terasa akrab, sederhana, dan sesuai angkringan malam. Pertahankan desain 
 
 Contoh headline editorial, bukan slogan resmi: **Ngopi santai, cerita sampai larut.**
 
+## Menu yang diberikan pada 23 Desember 2026
+
+Lima poster di `public/assets/menu` menjadi acuan nama, pilihan penyajian, dan harga. Sembilan kelompok mencakup 34 kopi, 19 minuman lain, dan 15 makanan. Huruf k pada nominal berarti ribuan rupiah. Ice Caramel Coffee Latte tercetak dua kali dengan harga sama dan ditampilkan sekali. Nama Josua mengikuti poster yang lebih baru. Keterangan “Ice Cappucino (RBS) hot” dipertahankan karena poster mencantumkan kedua suhu dalam satu nama.
+
 ## Informasi yang belum terverifikasi
 
-- Menu lengkap dan harga terkini; harga contoh lama sudah dihapus dari halaman dan nilai harga menu disimpan `null`.
 - Foto asli tempat, makanan, minuman, serta logo yang boleh digunakan.
 - Akun Instagram resmi dan status WhatsApp nomor telepon listing.
 - Layanan pesan antar, reservasi, pembayaran, fasilitas, promo, serta jadwal khusus hari libur.

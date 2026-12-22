@@ -73,6 +73,10 @@ type Copy = {
   "ui_air_panas_dituang_perlahan_ke_saringan_kopi": string;
   "ui_secangkir_kopi_susu_dengan_motif_daun": string;
   "ui_perbesar_gambar": string;
+  "ui_cari_menu": string;
+  "ui_menu_kosong": string;
+  "ui_reset_menu": string;
+  "ui_pesan_menu": string;
   "ui_semua": string;
   "ui_kopi": string;
   "ui_minuman": string;
@@ -81,7 +85,7 @@ type Copy = {
   "ui_tutup_navigasi": string;
   "ui_buka_navigasi": string;
 };
-type ContentData = typeof Defaults;
+type ContentData = typeof Defaults & { products: Defaults.Product[] };
 export type ContentSection = { id?: string };
 export type ContentBlock = { id?: string; extra?: Record<string, unknown> | null };
 type Content = ContentData & { copy: Copy; asset: (source: string) => string; resolveHref: (href: string) => string | null; dataSlot: (source: object | null | undefined, key: string) => Record<string, string>; copySlot: (key: keyof Copy) => Record<string, string>; imageSlot: (source: string, value: string) => Record<string, string> };

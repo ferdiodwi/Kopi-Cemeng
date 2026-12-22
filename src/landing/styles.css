@@ -437,7 +437,7 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
 }
 
 .template-kopi-cemeng * { box-sizing: border-box; }
-.template-kopi-cemeng { scroll-behavior: smooth; scroll-padding-top: 84px; }
+.template-kopi-cemeng section[id] { scroll-margin-top: 84px; }
 .template-kopi-cemeng { margin: 0; background: var(--paper); color: var(--ink); font-family: "kopi-cemeng--DM Sans", sans-serif; font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 .template-kopi-cemeng h1,.template-kopi-cemeng  h2,.template-kopi-cemeng  h3,.template-kopi-cemeng  p,.template-kopi-cemeng  figure,.template-kopi-cemeng  blockquote { margin: 0; }
 .template-kopi-cemeng h1,.template-kopi-cemeng  h2,.template-kopi-cemeng  h3 { font-family: "kopi-cemeng--Instrument Serif", serif; font-weight: 400; }
@@ -659,32 +659,120 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
   font-weight: 500;
   transition: color .2s;
 }
-.template-kopi-cemeng .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+.template-kopi-cemeng .menu-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 280px);
+  padding-inline: 14px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 4px;
+}
+.template-kopi-cemeng .menu-search:focus-within { border-color: var(--accent); }
+.template-kopi-cemeng .menu-search input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+  outline: none;
+  color: var(--cream);
+  font-size: 16px;
+}
+.template-kopi-cemeng .menu-search input::placeholder { color: var(--muted); }
+.template-kopi-cemeng .categories { border-bottom: 1px solid var(--line); font-size: 16px; }
+.template-kopi-cemeng .categories button::after { bottom: -1px; }
+.template-kopi-cemeng .product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 34px clamp(34px, 6vw, 94px);
+  margin-top: 24px;
+}
+.template-kopi-cemeng .menu-group-heading {
+  min-height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.template-kopi-cemeng .menu-group h3 {
+  color: var(--button-bg);
+  font-size: clamp(38px, 3.6vw, 54px);
+  line-height: 1.05;
+  font-style: italic;
+}
+.template-kopi-cemeng .menu-group h3::after {
+  display: block;
+  content: "";
+  width: 55%;
+  height: 3px;
+  margin-top: 12px;
+  background: #ce8254;
+}
+.template-kopi-cemeng .menu-photo {
+  display: block;
+  position: relative;
+  height: 128px;
+  max-width: 46%;
+  overflow: hidden;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(transparent, #000 5% 95%, transparent), linear-gradient(90deg, transparent, #000 4% 96%, transparent);
+  mask-composite: intersect;
+}
+.template-kopi-cemeng .menu-photo img { position: absolute; max-width: none; height: auto; }
+.template-kopi-cemeng .menu-group:is([data-group="Extra Latte"], [data-group^="Makanan"]) .menu-photo {
+  width: 46%;
+  height: auto;
+  max-width: 235px;
+  flex: none;
+}
+.template-kopi-cemeng .menu-group[data-group="Extra Latte"] .menu-photo { max-width: 275px; }
 .template-kopi-cemeng .product-card {
   position: relative;
   overflow: hidden;
   display: flex;
+  width: 100%;
   align-items: center;
-  gap: clamp(16px, 1.5vw, 24px);
-  min-height: clamp(140px, 12vw, 174px);
-  border: 1px solid var(--line);
-  padding: clamp(16px, 1.75vw, 28px);
-  background: var(--surface);
-  border-radius: 4px;
+  min-height: 48px;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-block: 10px;
+  background: transparent;
   text-align: left;
-  transition: background .25s, border-color .25s;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.4;
+  transition: color .2s;
 }
-.template-kopi-cemeng .product-card:hover,.template-kopi-cemeng  .product-card:focus-visible { background: #2a2720; border-color: #e3a27d99; }
-.template-kopi-cemeng .product-copy p { font-size: 13px; color: var(--muted); }
-.template-kopi-cemeng .product-copy h3 { font-size: clamp(32px, 2.8vw, 42px); line-height: 1.12; margin-top: 3px; }
-.template-kopi-cemeng .product-arrow { position: absolute; top: 16px; right: 16px; color: var(--muted); }
-.template-kopi-cemeng .menu-art {
-  width: clamp(64px, 6.8vw, 102px);
-  flex: none;
-  color: var(--accent);
-  transition: color .25s;
+.template-kopi-cemeng .product-card:is(:hover, :focus-visible) { color: var(--accent); }
+.template-kopi-cemeng .product-copy small { display: block; color: var(--muted); font-size: .82em; }
+.template-kopi-cemeng .product-card strong { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.template-kopi-cemeng .menu-leader { flex: 1; border-top: 1px solid var(--line); }
+.template-kopi-cemeng .product-arrow { flex: none; color: var(--accent); }
+.template-kopi-cemeng .menu-empty { padding-block: 24px; text-align: center; }
+.template-kopi-cemeng .menu-empty button { color: var(--accent); }
+.template-kopi-cemeng .dialog-copy .menu-art { width: 84px; color: var(--accent); }
+.template-kopi-cemeng .dialog-copy strong { color: var(--button-bg); font-size: 22px; }
+@media (min-width: 810px) {
+  .template-kopi-cemeng .product-grid[data-searching="false"]:has([data-group="Extra Latte"] + [data-group="Tea"]) [data-group="Lokal Menu"] {
+    grid-area: 3 / 2 / 5 / 3;
+  }
+  .template-kopi-cemeng .product-grid[data-searching="false"]:has([data-group="Extra Latte"]:first-child) [data-group="Lokal Menu"] {
+    grid-area: 1 / 2 / 3 / 3;
+  }
 }
-.template-kopi-cemeng .product-card:is(:hover, :focus-visible) .menu-art { color: var(--button-bg); }
+@media (max-width: 809px) {
+  .template-kopi-cemeng .product-grid { grid-template-columns: 100%; row-gap: 24px; }
+  .template-kopi-cemeng .menu-group-heading { min-height: 100px; }
+  .template-kopi-cemeng .menu-photo { height: 100px; }
+  .template-kopi-cemeng .menu-group:is([data-group="Extra Latte"], [data-group^="Makanan"]) .menu-photo { max-width: 180px; }
+  .template-kopi-cemeng .menu-search { margin-top: 18px; width: 100%; }
+  .template-kopi-cemeng .categories { font-size: 14px; }
+  .template-kopi-cemeng .product-card { gap: 6px; }
+  .template-kopi-cemeng .menu-group h3 { font-size: clamp(32px, 8.6vw, 42px); }
+}
 .template-kopi-cemeng .content-note { color: var(--muted); font-size: 14px; }
 .template-kopi-cemeng .collection .content-note { margin-top: 20px; }
 .template-kopi-cemeng .content-note a,.template-kopi-cemeng  .visit-detail a { text-decoration: underline; text-underline-offset: 4px; }
@@ -824,8 +912,6 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
     background: linear-gradient(0deg, #100f0ded, transparent 40%),
                 linear-gradient(90deg, #14130f 14%, #14130fc7 42%, #14130f24);
   }
-  .template-kopi-cemeng .product-grid { gap: 10px; }
-  .template-kopi-cemeng .product-arrow { top: 10px; right: 10px; }
   .template-kopi-cemeng .story { gap: 28px; }
   .template-kopi-cemeng .cart-scene { height: 350px; }
   .template-kopi-cemeng .visit-main { grid-template-columns: 1fr 1.45fr; }
@@ -857,7 +943,6 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
   .template-kopi-cemeng .visit-strip { gap: 16px; font-size: 13px; }
   .template-kopi-cemeng .eyebrow { font-size: 11px; letter-spacing: .055em; margin-bottom: 12px; gap: 8px; }
   .template-kopi-cemeng .eyebrow::before { width: 21px; }
-  .template-kopi-cemeng .product-card { flex-direction: column; align-items: flex-start; gap: 10px; }
   .template-kopi-cemeng .story { grid-template-columns: 1fr; }
   .template-kopi-cemeng .cart-scene { height: clamp(220px, 56vw, 390px); }
   .template-kopi-cemeng .story-copy h2 em { display: inline; }
@@ -886,9 +971,7 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
   .template-kopi-cemeng .section h2 { font-size: clamp(36px, 9vw, 46px); }
   .template-kopi-cemeng .categories { margin-top: 15px; justify-content: space-between; max-width: 380px; gap: 6px; border-bottom: 1px solid var(--line); }
   .template-kopi-cemeng .categories button::after { bottom: -1px; }
-  .template-kopi-cemeng .product-grid,.template-kopi-cemeng  .visit-main { grid-template-columns: 100%; }
-  .template-kopi-cemeng .product-card { flex-direction: row; align-items: center; min-height: 100px; gap: 20px; padding: 14px 18px; }
-  .template-kopi-cemeng .product-arrow { position: static; margin-left: auto; }
+  .template-kopi-cemeng .visit-main { grid-template-columns: 100%; }
   .template-kopi-cemeng .product-dialog {
     width: 100%;
     max-width: 100%;
@@ -955,19 +1038,19 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
   .template-kopi-cemeng .site-shell dialog[open] { animation: expand .32s var(--ease); }
   .template-kopi-cemeng .site-shell dialog[open]::backdrop { animation: fade .3s ease; }
   .template-kopi-cemeng .gallery-view img { animation: fade .4s ease; }
-  .template-kopi-cemeng .product-grid.is-revealed .product-card::after {
+  .template-kopi-cemeng .product-grid.is-revealed[data-searching="false"] .product-card::after {
     content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;
     border-left: 2px solid var(--accent);
-    background: linear-gradient(90deg, #483529, var(--surface) 24%);
+    background: linear-gradient(90deg, #483529, var(--paper) 24%);
     transform: translateX(101%);
     animation: menu-sweep .54s cubic-bezier(.55, 0, .16, 1) backwards;
   }
-  .template-kopi-cemeng .product-grid.is-revealed .product-card:nth-child(2)::after { animation-delay: .08s; }
-  .template-kopi-cemeng .product-grid.is-revealed .product-card:nth-child(3)::after { animation-delay: .16s; }
-  .template-kopi-cemeng .product-grid.is-revealed .product-card:is(:focus-visible, :active)::after { opacity: 0; }
+  .template-kopi-cemeng .product-grid.is-revealed[data-searching="false"] .product-card:nth-of-type(2)::after { animation-delay: .08s; }
+  .template-kopi-cemeng .product-grid.is-revealed[data-searching="false"] .product-card:nth-of-type(n+3)::after { animation-delay: .16s; }
+  .template-kopi-cemeng .product-grid.is-revealed[data-searching="false"] .product-card:is(:focus-visible, :active)::after { opacity: 0; }
   .template-kopi-cemeng .gallery-item:is(:hover, :focus-visible) img { transform: scale(1.06); }
   .template-kopi-cemeng .footer-bottom::before { transform: scaleX(var(--rule-scale, 1)); }
 }

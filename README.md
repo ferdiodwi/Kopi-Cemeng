@@ -2,7 +2,7 @@
 
 Landing page Angkringan Kopi Cemeng Lare Osing memakai struktur dan teknologi Livion Coffee. UI mengikuti [referensi Framer](https://shining-platforms-712748.framer.app/) dengan tema dark dan teks Bahasa Indonesia. Konten usaha mengikuti riset serta listing Google Maps yang diberikan pengguna.
 
-Halaman mencakup hero, menu Espresso/Joshua/Soto, cerita awal usaha, galeri Suasana, ringkasan rating Maps, lokasi, kontak telepon, dan footer. Navigasi, filter kategori, detail menu, dan galeri berfungsi tanpa layanan backend.
+Halaman mencakup hero, 68 pilihan menu dalam sembilan kelompok, cerita awal usaha, galeri Suasana, ringkasan rating Maps, lokasi, kontak telepon, dan footer. Navigasi, filter kategori, detail menu, dan galeri berfungsi tanpa layanan backend.
 
 ## Teknologi
 
@@ -58,7 +58,7 @@ Buka http://localhost:3000.
 
 Identitas usaha, alamat, jam buka, telepon, embed Maps, rating, dan menu berada di `src/landing/content/site.ts`. Provenance dan batas data dicatat di `docs/content-research.md`. Riwayat usaha bersumber dari penelitian 2023; jam buka memakai listing Maps yang diperiksa Desember 2026. Rating ditampilkan sebagai snapshot bertanggal, tanpa kutipan pelanggan rekaan.
 
-Harga menu masih `null`, sehingga angka perkiraan tidak ditampilkan. Jika harga asli tersedia, isi nilai rupiah numerik; `src/landing/lib/format-price.ts` akan memformatnya sebagai IDR. Tidak ada klaim best seller, promo, atau akun sosial yang belum terverifikasi.
+Harga mengikuti lima lembar menu yang diberikan pada 23 Desember 2026. Nilai harga disimpan sebagai angka rupiah dan ditampilkan oleh `src/landing/lib/format-price.ts`. Foto di judul kelompok berasal dari poster asli di `public/assets/menu`. Jika susunan poster berubah, sesuaikan area foto di `src/landing/ui/MenuPhoto.tsx`. Pengunjung bisa mencari nama dan varian, memilih kategori, lalu membuka draf WhatsApp dari detail menu.
 
 CSS diimpor melalui root layout dengan urutan `tailwind.css`, `globals.css`, lalu `src/landing/styles.css`. Entry Tailwind dipisahkan dari font dan aturan dasar agar token warna dan font ikut dimuat dalam mode development maupun production.
 

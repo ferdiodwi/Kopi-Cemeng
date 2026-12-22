@@ -64,8 +64,8 @@ try {
       width: innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
       theme: {
-        background: getComputedStyle(document.body).backgroundColor,
-        font: getComputedStyle(document.body).fontFamily,
+        background: getComputedStyle(document.querySelector(".template-kopi-cemeng") || document.body).backgroundColor,
+        font: getComputedStyle(document.querySelector(".template-kopi-cemeng") || document.body).fontFamily,
         headingFont: getComputedStyle(document.querySelector("h1") || document.body).fontFamily,
         headingColor: getComputedStyle(document.querySelector("h1") || document.body).color,
         paper: getComputedStyle(document.documentElement).getPropertyValue("--paper"),
@@ -88,6 +88,11 @@ try {
     const prefix = `${reference ? darkReference ? "reference-dark" : "reference" : development ? "development" : "local"}-${width}`;
     await writeFile(`${output}/${prefix}.json`, JSON.stringify(measurements, null, 2));
     await page.screenshot({ path: `${output}/${prefix}.png`, fullPage: true });
+    if (!reference) {
+      const bounds = measurements.blocks.find(el => el.name.includes("collection"));
+      await page.screenshot({ path: `${output}/menu-${width}.png`, clip: { x: 0, y: bounds.y, width, height: bounds.height } });
+      assert(await page.$$eval(".product-card", rows => rows.every(row => row.querySelector("strong").getBoundingClientRect().right <= row.getBoundingClientRect().right + 1)), "Clipped menu row");
+    }
     if (width >= 1440) await page.screenshot({ path: `${output}/${prefix}-hero.png` });
     if (!reference) {
       const order = await page.$eval(".navigation-action", (link) => {
@@ -110,8 +115,8 @@ try {
       assert.match(measurements.theme.headingFont, /Instrument Serif/, `Heading font missing at ${width}px`);
       assert.equal(measurements.theme.headingColor, "rgb(245, 241, 232)", `Hero contrast broken at ${width}px`);
       assert.equal(measurements.theme.skipPosition, "fixed", `Global CSS missing at ${width}px`);
-      assert(measurements.theme.loadedFonts.some((font) => font.includes("Instrument Serif")), "Serif font file not loaded");
-      assert(measurements.theme.loadedFonts.some((font) => font.includes("DM Sans")), "Body font file not loaded");
+      assert(measurements.theme.loadedFonts.some((font) => font.endsWith("Instrument Serif")), "Serif font file not loaded");
+      assert(measurements.theme.loadedFonts.some((font) => font.endsWith("DM Sans")), "Body font file not loaded");
       checks.push(`Layout ${width}px: no overflow or broken images`);
       checks.push(`Theme ${width}px: dark colors, loaded fonts, and global CSS verified`);
     }
@@ -173,10 +178,10 @@ try {
     await new Promise(resolve => setTimeout(resolve, 420));
     await page.screenshot({ path: `${output}/hero-in-motion.png` });
     checks.push("Hero: coffee image loads and steam animation is active");
-    await page.$eval(".product-grid", el => el.scrollIntoView({ behavior: "instant", block: "end" }));
+    await page.$eval("#menu", el => el.scrollIntoView({ behavior: "instant" }));
     await page.waitForSelector(".product-grid.is-revealed");
     const menuMotion = await page.$$eval(".product-card", cards => {
-      return cards.map(card => {
+      return cards.slice(0, 3).map(card => {
         const cover = getComputedStyle(card, "::after");
         return [getComputedStyle(card).transform, cover.animationName, cover.animationDelay];
       });
@@ -187,9 +192,8 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll(".product-card")].every(card =>
       new DOMMatrix(getComputedStyle(card, "::after").transform).e >= card.clientWidth));
     await page.hover(".product-card");
-    await page.$eval(".product-card .menu-art", el => Promise.all(el.getAnimations().map(animation => animation.finished)));
-    assert.equal(await page.$eval(".product-card .menu-art", el => getComputedStyle(el).transform), "none");
-    checks.push("Menu: cards stay in place during entry and icons stay upright on hover");
+    assert.equal(await page.$eval(".product-card", el => getComputedStyle(el).transform), "none");
+    checks.push("Menu: rows remain stationary during the copper sweep and on hover");
     await page.$eval("#about", (el) => el.scrollIntoView({ behavior: "instant" }));
     await page.waitForFunction(() => {
       const moon = document.querySelector(".cart-moon");
@@ -223,11 +227,28 @@ try {
     }
     checks.push("Every visible desktop anchor: clicked and verified URL hash");
     await page.click('[data-category="all"]');
-    const productCards = await page.$$(".product-card");
-    const names = await page.$$eval(".product-card h3", (els) => els.map((el) => el.textContent));
-    assert.deepEqual(names, ["Espresso", "Joshua", "Soto"]);
+    const menu = await page.$$eval(".menu-group", groups => groups.map(group => [
+      group.querySelector("h3").textContent,
+      [...group.querySelectorAll(".product-card strong")].map(price => Number(price.textContent.replace(/\D/g, "")) / 1000),
+    ]));
+    assert.deepEqual(menu, [
+      ["Seduh Classic", [7, 10, 8, 12]],
+      ["Manual Brew", [10, 13, 12, 14]],
+      ["Base Espresso", [8, 15, 13, 16, 12, 14, 16, 16, 16, 16, 16, 18]],
+      ["Coffee Latte", [12, 12, 15, 15, 12, 12, 12, 12, 12, 16, 12, 18, 16, 18]],
+      ["Extra Latte", [10, 10, 10]],
+      ["Tea", [4, 6, 5, 7]],
+      ["Lokal Menu", [5, 6, 5, 7, 7, 7, 7, 7, 4, 6, 12, 5]],
+      ["Makanan", [15, 13, 9, 12, 7, 7, 4, 8]],
+      ["Makanan Ringan", [15, 8, 8, 8, 10, 10, 16]],
+    ]);
+    const names = await page.$$eval(".product-copy > span", els => els.map(el => el.textContent));
+    assert.equal(new Set(names).size, 68);
+    assert.equal(names.filter(name => /ice caramel coffee latte/i.test(name)).length, 1);
+    assert(await page.$$eval(".product-card strong", prices => prices.every(price => /^Rp\s?\d{1,2}\.\d{3}$/.test(price.textContent))));
+    checks.push("Menu: all 68 unique choices and prices verified across nine groups");
     const bodyText = await page.evaluate(() => document.body.innerText);
-    assert.doesNotMatch(bodyText, /Morning Bell|Night Bloom|Afterglow|Daybreak|Rp\s?[\d.]+|\$/);
+    assert.doesNotMatch(bodyText, /Morning Bell|Night Bloom|Afterglow|Daybreak|\$/);
     assert.match(bodyText, /Jilupat/);
     assert.match(bodyText, /2021/);
     assert.match(bodyText, /Sempusari/);
@@ -237,28 +258,39 @@ try {
     assert.doesNotMatch(bodyText, /0822-3470-4684|Sumber cerita/);
     assert.equal(await page.$(".newsletter-form"), null);
     assert.equal(await page.$(".testimonial"), null);
-    checks.push("Research content: three sourced menus, business history, current Maps hours/contact, no invented prices or reviews");
-    for (let index = 0; index < productCards.length; index++) {
-      const expected = await productCards[index].$eval("h3", (el) => el.textContent);
-      await productCards[index].click();
-      await page.waitForSelector(".product-dialog[open]");
-      assert.equal(await page.$eval("#product-dialog-title", (el) => el.textContent), expected);
-      assert.equal(await page.$(".dialog-copy strong"), null, "Unverified prices must remain hidden");
-      assert.equal(await page.$eval(".menu-contact", (el) => el.getAttribute("href")), "tel:+6285230842427");
-      if (index === 0) await page.keyboard.press("Escape");
-      else if (index === 1) await page.click(".dialog-close");
-      else await page.click(".dialog-copy .text-link");
-      assert.equal(await page.$(".product-dialog[open]"), null);
-    }
-    checks.push("All three menu details: correct content/phone; Escape, close icon, and return button dismiss dialog");
-    for (const [category, expectedName] of [["coffee", "Espresso"], ["drinks", "Joshua"], ["food", "Soto"]]) {
+    for (const [category, expectedCount] of [["coffee", 34], ["drinks", 19], ["food", 15]]) {
       await page.click(`[data-category="${category}"]`);
-      assert.deepEqual(await page.$$eval(".product-card h3", (els) => els.map((el) => el.textContent)), [expectedName]);
+      assert.equal(await page.$$eval(".product-card", els => els.length), expectedCount);
       assert.equal(await page.$eval(".product-card", el => getComputedStyle(el, "::after").animationName), "menu-sweep");
     }
     await page.click('[data-category="all"]');
-    assert.equal(await page.$$eval(".product-card", (els) => els.length), 3);
-    checks.push("Coffee/drinks/food filters show matching menus; show-all button restores all three");
+    const search = ".menu-search input";
+    for (const [index, name] of ["V60", "Taro Latte", "Mix Platter"].entries()) {
+      await page.click(search);
+      await page.keyboard.press("Escape");
+      await page.type(search, name.toLowerCase());
+      assert.equal(await page.$$eval(".product-card", els => els.length), 1);
+      const price = await page.$eval(".product-card strong", el => el.textContent);
+      await page.click(".product-card");
+      await page.waitForSelector(".product-dialog[open]");
+      assert.equal(await page.$eval("#product-dialog-title", el => el.textContent), name);
+      assert.equal(await page.$eval(".dialog-copy strong", el => el.textContent), price);
+      const order = new URL(await page.$eval(".menu-contact", el => el.href));
+      assert.equal(order.origin + order.pathname, "https://wa.me/6285230842427");
+      assert(order.searchParams.get("text").includes(name));
+      if (index === 1) assert.match(await page.$eval(".dialog-copy", el => el.innerText), /Panas \/ dingin/);
+      if (index === 2) assert.match(await page.$eval(".dialog-copy", el => el.innerText), /Sosis, kentang, nugget/);
+      if (index === 0) await page.keyboard.press("Escape");
+      else if (index === 1) await page.click(".product-dialog .dialog-close");
+      else await page.click(".dialog-copy .text-link");
+      assert.equal(await page.$(".product-dialog[open]"), null);
+    }
+    checks.push("Menu search, prices, serving notes, WhatsApp drafts and dialog dismissal checked");
+    await page.type(search, "zzzz");
+    await page.click(".menu-empty button");
+    await page.click('[data-category="all"]');
+    assert.equal(await page.$$eval(".product-card", (els) => els.length), 68);
+    checks.push("Coffee/drinks/food filters show matching menus; show-all button and clearing search restore all choices");
     await page.click(".product-card");
     await page.waitForSelector(".product-dialog[open]");
     await page.mouse.click(10, 10);

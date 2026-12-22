@@ -47,7 +47,7 @@ export function Navbar() {
             window.removeEventListener(ui.key_scroll, scheduleUpdate);
             window.removeEventListener(ui.key_resize, scheduleUpdate);
         };
-    }, []);
+    }, [navigation]);
     useEffect(() => {
         const links = linksRef.current;
         const current = links?.querySelector<HTMLElement>(ui.key_aria_current);
