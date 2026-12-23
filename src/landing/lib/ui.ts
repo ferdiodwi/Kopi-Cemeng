@@ -5,6 +5,8 @@ export const ui = {
   "key_assets_photos_afterglow_jpg": "/assets/photos/afterglow.jpg",
   "key_atmosphere_heading": "atmosphere-heading",
   "key_dialog": "dialog",
+  "key_whatsapp_text": "text",
+  "key_menu_placeholder": "{menu}",
   "key_value": ", ",
   "key_value_2": "",
   "key_max_width_680px_90vw_max_width_1300px_42vw_54": "(max-width: 680px) 90vw, (max-width: 1300px) 42vw, 540px",

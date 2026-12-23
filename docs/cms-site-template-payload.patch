@@ -1,0 +1,13 @@
+--- a/src/lib/template-engine/emit-template.ts
++++ b/src/lib/template-engine/emit-template.ts
+@@ -96,8 +96,8 @@
+   });
+ }
+ 
+-export function resolveContent(templatePayload?: Rec | null) {
+-  const api = templatePayload && typeof templatePayload === "object" ? templatePayload : {};
++export function resolveContent(templatePayload?: unknown) {
++  const api: Rec = templatePayload && typeof templatePayload === "object" ? templatePayload : {};
+   const pages =
+     Array.isArray(api.pages) && api.pages.length > 0 ? mergePages((fallback as Rec).pages ?? [], api.pages) : ((fallback as Rec).pages ?? []);
+   return {

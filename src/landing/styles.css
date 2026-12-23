@@ -723,13 +723,13 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
   mask-composite: intersect;
 }
 .template-kopi-cemeng .menu-photo img { position: absolute; max-width: none; height: auto; }
-.template-kopi-cemeng .menu-group:is([data-group="Extra Latte"], [data-group^="Makanan"]) .menu-photo {
+.template-kopi-cemeng .menu-group:is([data-group="extra-latte"], [data-group^="makanan"]) .menu-photo {
   width: 46%;
   height: auto;
   max-width: 235px;
   flex: none;
 }
-.template-kopi-cemeng .menu-group[data-group="Extra Latte"] .menu-photo { max-width: 275px; }
+.template-kopi-cemeng .menu-group[data-group="extra-latte"] .menu-photo { max-width: 275px; }
 .template-kopi-cemeng .product-card {
   position: relative;
   overflow: hidden;
@@ -756,10 +756,10 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
 .template-kopi-cemeng .dialog-copy .menu-art { width: 84px; color: var(--accent); }
 .template-kopi-cemeng .dialog-copy strong { color: var(--button-bg); font-size: 22px; }
 @media (min-width: 810px) {
-  .template-kopi-cemeng .product-grid[data-searching="false"]:has([data-group="Extra Latte"] + [data-group="Tea"]) [data-group="Lokal Menu"] {
+  .template-kopi-cemeng .product-grid[data-searching="false"]:has([data-group="extra-latte"] + [data-group="tea"]) [data-group="lokal-menu"] {
     grid-area: 3 / 2 / 5 / 3;
   }
-  .template-kopi-cemeng .product-grid[data-searching="false"]:has([data-group="Extra Latte"]:first-child) [data-group="Lokal Menu"] {
+  .template-kopi-cemeng .product-grid[data-searching="false"]:has([data-group="extra-latte"]:first-child) [data-group="lokal-menu"] {
     grid-area: 1 / 2 / 3 / 3;
   }
 }
@@ -767,7 +767,7 @@ input:where([type='button'], [type='reset'], [type='submit']),.template-kopi-cem
   .template-kopi-cemeng .product-grid { grid-template-columns: 100%; row-gap: 24px; }
   .template-kopi-cemeng .menu-group-heading { min-height: 100px; }
   .template-kopi-cemeng .menu-photo { height: 100px; }
-  .template-kopi-cemeng .menu-group:is([data-group="Extra Latte"], [data-group^="Makanan"]) .menu-photo { max-width: 180px; }
+  .template-kopi-cemeng .menu-group:is([data-group="extra-latte"], [data-group^="makanan"]) .menu-photo { max-width: 180px; }
   .template-kopi-cemeng .menu-search { margin-top: 18px; width: 100%; }
   .template-kopi-cemeng .categories { font-size: 14px; }
   .template-kopi-cemeng .product-card { gap: 6px; }

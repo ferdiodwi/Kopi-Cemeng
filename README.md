@@ -58,7 +58,22 @@ Buka http://localhost:3000.
 
 Identitas usaha, alamat, jam buka, telepon, embed Maps, rating, dan menu berada di `src/landing/content/site.ts`. Provenance dan batas data dicatat di `docs/content-research.md`. Riwayat usaha bersumber dari penelitian 2023; jam buka memakai listing Maps yang diperiksa Desember 2026. Rating ditampilkan sebagai snapshot bertanggal, tanpa kutipan pelanggan rekaan.
 
-Harga mengikuti lima lembar menu yang diberikan pada 23 Desember 2026. Nilai harga disimpan sebagai angka rupiah dan ditampilkan oleh `src/landing/lib/format-price.ts`. Foto di judul kelompok berasal dari poster asli di `public/assets/menu`. Jika susunan poster berubah, sesuaikan area foto di `src/landing/ui/MenuPhoto.tsx`. Pengunjung bisa mencari nama dan varian, memilih kategori, lalu membuka draf WhatsApp dari detail menu.
+Harga mengikuti lima lembar menu yang diberikan pada 23 Desember 2026. Nilai harga disimpan sebagai angka rupiah dan ditampilkan oleh `src/landing/lib/format-price.ts`. Di `src/landing/content/site.ts`, data `menuGroups` menyimpan nama kelompok, kunci poster, dan koordinat foto. Produk memakai `groupId` agar perubahan nama kelompok tidak memutus hubungan dengan produk. Teks pesanan di `copy.ui_pesan_produk` memakai `{menu}` untuk nama sajian.
+
+## Impor ke CMS-SITE
+
+Arsip `kopi-cemeng-cms.zip` berisi `package.json` dan `src/landing/` di akar ZIP. Saat mengganti foto, samakan berkas di `public/assets/` untuk tampilan lokal dengan `src/landing/assets/media/assets/` untuk impor CMS. Perbarui ZIP setelah mengubah sumber atau aset.
+
+Di versi CMS-SITE yang diuji, generator meneruskan `templatePayload` bertipe `unknown` ke `resolveContent` yang hanya menerima `Rec | null | undefined`. Ini memicu TS2345 setelah impor. Untuk versi tersebut, terapkan patch sekali sebelum mengimpor ZIP. Jalankan dari direktori proyek Kopi Cemeng.
+
+```sh
+git -C ../../CMS-SITE apply --check "$PWD/docs/cms-site-template-payload.patch" &&
+git -C ../../CMS-SITE apply "$PWD/docs/cms-site-template-payload.patch"
+```
+
+Patch hanya memengaruhi template yang dibuat setelah perubahan.
+
+## Tampilan dan aset
 
 CSS diimpor melalui root layout dengan urutan `tailwind.css`, `globals.css`, lalu `src/landing/styles.css`. Entry Tailwind dipisahkan dari font dan aturan dasar agar token warna dan font ikut dimuat dalam mode development maupun production.
 

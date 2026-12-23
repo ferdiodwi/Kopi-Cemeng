@@ -77,6 +77,7 @@ type Copy = {
   "ui_menu_kosong": string;
   "ui_reset_menu": string;
   "ui_pesan_menu": string;
+  "ui_pesan_produk": string;
   "ui_semua": string;
   "ui_kopi": string;
   "ui_minuman": string;
@@ -85,7 +86,7 @@ type Copy = {
   "ui_tutup_navigasi": string;
   "ui_buka_navigasi": string;
 };
-type ContentData = typeof Defaults & { products: Defaults.Product[] };
+type ContentData = typeof Defaults & { menuGroups: Defaults.MenuGroup[]; products: Defaults.Product[] };
 export type ContentSection = { id?: string };
 export type ContentBlock = { id?: string; extra?: Record<string, unknown> | null };
 type Content = ContentData & { copy: Copy; asset: (source: string) => string; resolveHref: (href: string) => string | null; dataSlot: (source: object | null | undefined, key: string) => Record<string, string>; copySlot: (key: keyof Copy) => Record<string, string>; imageSlot: (source: string, value: string) => Record<string, string> };
@@ -121,6 +122,7 @@ export function LandingContentProvider({ section, block, children }: { section?:
     const locations = new WeakMap<object, string>();
     const data = decode(extra?.data, locations, "data") as ContentData;
     const assets = (extra?.assets ?? {}) as Record<string, string>;
+    const assetKey = (source: string) => Object.hasOwn(assets, source) ? source : mediaKeys[source];
     const copy = extra?.copy as Copy;
     function slot(extraPath: string, value: string): Record<string, string> {
       if (!sectionId || !blockId || !value) return {};
@@ -132,7 +134,10 @@ export function LandingContentProvider({ section, block, children }: { section?:
     }
     const structure = data as unknown as { pageLayout?: { key: string; is_active?: boolean }[]; site?: { pages?: { sections?: { type?: string; is_active?: boolean }[] }[] } };
     const sections = structure.pageLayout ?? structure.site?.pages?.flatMap(page => page.sections ?? []) ?? [];
-    const active = new Map(sections.map(section => ["key" in section ? section.key : section.type, section.is_active !== false]));
+    const active = new Map(sections.map(section => [
+      "key" in section ? section.key : section.type,
+      section.is_active !== false,
+    ] as const));
     return { ...data, copy,
       resolveHref(href: string) {
         if (!href.startsWith("#")) return href;
@@ -150,13 +155,13 @@ export function LandingContentProvider({ section, block, children }: { section?:
       },
       copySlot(key: keyof Copy) { return slot("copy." + key, copy[key]); },
       imageSlot(source: string, value: string) {
-        const key = mediaKeys[source];
+        const key = assetKey(source);
         return key ? slot("assets." + key, value) : {};
       },
       asset(source: string) {
-      const key = mediaKeys[source];
-      const url = (key && assets[key]) || source;
-      return url.startsWith("assets/media/") ? "/" + url.slice("assets/media/".length) : url;
+        const key = assetKey(source);
+        const url = (key && assets[key]) || source;
+        return url.startsWith("assets/media/") ? "/" + url.slice("assets/media/".length) : url;
     } };
   }, [extra, blockId, sectionId]);
   return createElement(ContentContext.Provider, { value }, children);

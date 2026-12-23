@@ -35,550 +35,633 @@ export const site = {
                     "reviewCount": 17,
                     "listingChecked": "Desember 2026"
                   },
+                  "menuGroups": [
+                    {
+                      "__local_id": "seduh-classic",
+                      "label": "Seduh Classic",
+                      "sheet": "image_008",
+                      "x": 46,
+                      "y": 199,
+                      "width": 293,
+                      "height": 242
+                    },
+                    {
+                      "__local_id": "manual-brew",
+                      "label": "Manual Brew",
+                      "sheet": "image_008",
+                      "x": 65,
+                      "y": 545,
+                      "width": 254,
+                      "height": 300
+                    },
+                    {
+                      "__local_id": "base-espresso",
+                      "label": "Base Espresso",
+                      "sheet": "image_008",
+                      "x": 57,
+                      "y": 995,
+                      "width": 263,
+                      "height": 417
+                    },
+                    {
+                      "__local_id": "coffee-latte",
+                      "label": "Coffee Latte",
+                      "sheet": "image_009",
+                      "x": 688,
+                      "y": 240,
+                      "width": 325,
+                      "height": 549
+                    },
+                    {
+                      "__local_id": "extra-latte",
+                      "label": "Extra Latte",
+                      "sheet": "image_010",
+                      "x": 67,
+                      "y": 489,
+                      "width": 900,
+                      "height": 375
+                    },
+                    {
+                      "__local_id": "tea",
+                      "label": "Tea",
+                      "sheet": "image_010",
+                      "x": 690,
+                      "y": 902,
+                      "width": 296,
+                      "height": 502
+                    },
+                    {
+                      "__local_id": "lokal-menu",
+                      "label": "Lokal Menu",
+                      "sheet": "image_009",
+                      "x": 31,
+                      "y": 905,
+                      "width": 295,
+                      "height": 542
+                    },
+                    {
+                      "__local_id": "makanan",
+                      "label": "Makanan",
+                      "sheet": "image_011",
+                      "x": 9,
+                      "y": 830,
+                      "width": 1007,
+                      "height": 695
+                    },
+                    {
+                      "__local_id": "makanan-ringan",
+                      "label": "Makanan Ringan",
+                      "sheet": "image_012",
+                      "x": 6,
+                      "y": 856,
+                      "width": 1010,
+                      "height": 647
+                    }
+                  ],
                   "products": [
                     {
                       "__local_id": "robusta-tubruk",
                       "name": "Robusta Tubruk",
-                      "categoryLabel": "Seduh Classic",
                       "notes": "",
                       "price": 7000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "seduh-classic"
                     },
                     {
                       "__local_id": "arabica-tubruk",
                       "name": "Arabica Tubruk",
-                      "categoryLabel": "Seduh Classic",
                       "notes": "",
                       "price": 10000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "seduh-classic"
                     },
                     {
                       "__local_id": "kopi-susu-robusta",
                       "name": "Kopi Susu Robusta",
-                      "categoryLabel": "Seduh Classic",
                       "notes": "",
                       "price": 8000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "seduh-classic"
                     },
                     {
                       "__local_id": "kopi-susu-arabika",
                       "name": "Kopi Susu Arabika",
-                      "categoryLabel": "Seduh Classic",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "seduh-classic"
                     },
                     {
                       "__local_id": "vietnam-drip-robusta",
                       "name": "Vietnam Drip Robusta",
-                      "categoryLabel": "Manual Brew",
                       "notes": "",
                       "price": 10000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "manual-brew"
                     },
                     {
                       "__local_id": "vietnam-drip-arabica",
                       "name": "Vietnam Drip Arabica",
-                      "categoryLabel": "Manual Brew",
                       "notes": "",
                       "price": 13000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "manual-brew"
                     },
                     {
                       "__local_id": "v60",
                       "name": "V60",
-                      "categoryLabel": "Manual Brew",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "manual-brew"
                     },
                     {
                       "__local_id": "japanese",
                       "name": "Japanese",
-                      "categoryLabel": "Manual Brew",
                       "notes": "",
                       "price": 14000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "manual-brew"
                     },
                     {
                       "__local_id": "espresso-1",
                       "name": "Espresso (1)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 8000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "espresso-2",
                       "name": "Espresso (2)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 15000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "espresso-1-arb",
                       "name": "Espresso 1 (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 13000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "espresso-2-arb",
                       "name": "Espresso 2 (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "americano-rbs",
                       "name": "Americano (RBS)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "americano-arb",
                       "name": "Americano (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 14000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "yuzu-americano-arb",
                       "name": "Yuzu Americano (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "peach-americano-arb",
                       "name": "Peach Americano (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "lemon-americano-arb",
                       "name": "Lemon Americano (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "orange-americano-arb",
                       "name": "Orange Americano (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "longblack-rbs",
                       "name": "Longblack (RBS)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "longblack-arb",
                       "name": "Longblack (ARB)",
-                      "categoryLabel": "Base Espresso",
                       "notes": "",
                       "price": 18000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "base-espresso"
                     },
                     {
                       "__local_id": "es-kopi-susu-rbs",
                       "name": "Es Kopi Susu (RBS)",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "es-kopi-susu-aren-rbs",
                       "name": "Es Kopi Susu Aren (RBS)",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "es-kopi-susu-arb",
                       "name": "Es Kopi Susu (ARB)",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 15000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "es-kopi-susu-aren-arb",
                       "name": "Es Kopi Susu Aren (ARB)",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 15000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "ice-caramel-coffee-latte",
                       "name": "Ice Caramel Coffee Latte",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "ice-butterschot-coffee-latte",
                       "name": "Ice Butterschot Coffee Latte",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "ice-hazelnut-coffee-latte",
                       "name": "Ice Hazelnut Coffee Latte",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "ice-cappucino-rbs-hot",
                       "name": "Ice Cappucino (RBS) Hot",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "ice-cappucino",
                       "name": "Ice Cappucino",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "magic-rbs",
                       "name": "Magic RBS",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "piccolo",
                       "name": "Piccolo",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 12000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "mocca-latte",
                       "name": "Mocca Latte",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 18000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "sanger-espresso-rbs",
                       "name": "Sanger Espresso (RBS)",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 16000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "sanger-espresso-arb",
                       "name": "Sanger Espresso (ARB)",
-                      "categoryLabel": "Coffee Latte",
                       "notes": "",
                       "price": 18000,
-                      "category": "coffee"
+                      "category": "coffee",
+                      "groupId": "coffee-latte"
                     },
                     {
                       "__local_id": "matcha-latte",
                       "name": "Matcha Latte",
-                      "categoryLabel": "Extra Latte",
                       "notes": "Panas / dingin",
                       "price": 10000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "extra-latte"
                     },
                     {
                       "__local_id": "taro-latte",
                       "name": "Taro Latte",
-                      "categoryLabel": "Extra Latte",
                       "notes": "Panas / dingin",
                       "price": 10000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "extra-latte"
                     },
                     {
                       "__local_id": "chocolato-ice",
                       "name": "Chocolato Ice",
-                      "categoryLabel": "Extra Latte",
                       "notes": "",
                       "price": 10000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "extra-latte"
                     },
                     {
                       "__local_id": "teh",
                       "name": "Teh",
-                      "categoryLabel": "Tea",
                       "notes": "Dingin / panas",
                       "price": 4000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "tea"
                     },
                     {
                       "__local_id": "teh-susu",
                       "name": "Teh Susu",
-                      "categoryLabel": "Tea",
                       "notes": "",
                       "price": 6000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "tea"
                     },
                     {
                       "__local_id": "teh-jahe",
                       "name": "Teh Jahe",
-                      "categoryLabel": "Tea",
                       "notes": "",
                       "price": 5000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "tea"
                     },
                     {
                       "__local_id": "lemon-tea",
                       "name": "Lemon Tea",
-                      "categoryLabel": "Tea",
                       "notes": "",
                       "price": 7000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "tea"
                     },
                     {
                       "__local_id": "susu",
                       "name": "Susu",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "Panas / dingin",
                       "price": 5000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "susu-jahe",
                       "name": "Susu Jahe",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 6000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "wedang-jahe-sereh",
                       "name": "Wedang Jahe + Sereh",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 5000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "chocolatos",
                       "name": "Chocolatos",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "Panas / dingin",
                       "price": 7000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "beng-beng",
                       "name": "Beng Beng",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "Panas / dingin",
                       "price": 7000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "milo-latte",
                       "name": "Milo Latte",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "Panas / dingin",
                       "price": 7000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "josua",
                       "name": "Josua",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 7000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "es-pop-ice",
                       "name": "Es Pop Ice",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 7000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "nutrisari",
                       "name": "Nutrisari",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 4000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "nutrisari-susu",
                       "name": "Nutrisari + Susu",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 6000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "susu-soda-gembira",
                       "name": "Susu Soda Gembira",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 12000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "energen",
                       "name": "Energen",
-                      "categoryLabel": "Lokal Menu",
                       "notes": "",
                       "price": 5000,
-                      "category": "drinks"
+                      "category": "drinks",
+                      "groupId": "lokal-menu"
                     },
                     {
                       "__local_id": "lalapan-ayam",
                       "name": "Lalapan Ayam",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 15000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "lalapan-lele",
                       "name": "Lalapan Lele",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 13000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "lalapan-tahu-tempe",
                       "name": "Lalapan Tahu/Tempe",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 9000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "lalapan-sosis",
                       "name": "Lalapan Sosis",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 12000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "nasi-pecel",
                       "name": "Nasi Pecel",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 7000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "nasi-bungkus",
                       "name": "Nasi Bungkus",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 7000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "soto-mini",
                       "name": "Soto Mini",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 4000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "soto-besar",
                       "name": "Soto Besar",
-                      "categoryLabel": "Makanan",
                       "notes": "",
                       "price": 8000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan"
                     },
                     {
                       "__local_id": "omelet-mie",
                       "name": "Omelet Mie",
-                      "categoryLabel": "Makanan Ringan",
                       "notes": "",
                       "price": 15000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan-ringan"
                     },
                     {
                       "__local_id": "tahu-petis",
                       "name": "Tahu Petis",
-                      "categoryLabel": "Makanan Ringan",
                       "notes": "",
                       "price": 8000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan-ringan"
                     },
                     {
                       "__local_id": "tempe-mendoan",
                       "name": "Tempe Mendoan",
-                      "categoryLabel": "Makanan Ringan",
                       "notes": "",
                       "price": 8000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan-ringan"
                     },
                     {
                       "__local_id": "cireng",
                       "name": "Cireng",
-                      "categoryLabel": "Makanan Ringan",
                       "notes": "",
                       "price": 8000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan-ringan"
                     },
                     {
                       "__local_id": "sosis",
                       "name": "Sosis",
-                      "categoryLabel": "Makanan Ringan",
                       "notes": "",
                       "price": 10000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan-ringan"
                     },
                     {
                       "__local_id": "kentang",
                       "name": "Kentang",
-                      "categoryLabel": "Makanan Ringan",
                       "notes": "",
                       "price": 10000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan-ringan"
                     },
                     {
                       "__local_id": "mix-platter",
                       "name": "Mix Platter",
-                      "categoryLabel": "Makanan Ringan",
                       "notes": "Sosis, kentang, nugget",
                       "price": 16000,
-                      "category": "food"
+                      "category": "food",
+                      "groupId": "makanan-ringan"
                     }
                   ],
                   "navigation": [
@@ -642,10 +725,10 @@ export const site = {
                   "text_gerobak_jilupat": "gerobak Jilupat.",
                   "text_pada_2021_sepasang_perantau_asal_banyuwangi_m": "Pada 2021, sepasang perantau asal Banyuwangi mulai berjualan di Jember dengan gerobak kecil bernama Jilupat.",
                   "text_dari_gerobak_itu_tumbuh_kopi_cemeng_lare_osin": "Dari gerobak itu tumbuh Kopi Cemeng Lare Osing, angkringan di Sempusari tempat orang mampir selepas petang dan mengobrol sampai lewat tengah malam.",
-                  "text_suasana_galeri_ilustrasi": "Suasana · Galeri ilustrasi",
+                  "text_suasana_galeri_ilustrasi": "Suasana",
                   "text_di_sela": "Di sela ",
                   "text_obrolan": "obrolan.",
-                  "label_galeri_ilustrasi": "Galeri ilustrasi",
+                  "label_galeri_ilustrasi": "Galeri suasana",
                   "label_tutup_galeri": "Tutup galeri",
                   "label_gambar_sebelumnya": "Gambar sebelumnya",
                   "label_gambar_berikutnya": "Gambar berikutnya",
@@ -714,7 +797,8 @@ export const site = {
                   "ui_cari_menu": "Cari menu",
                   "ui_menu_kosong": "Menu tidak ditemukan.",
                   "ui_reset_menu": "Tampilkan semua menu",
-                  "ui_pesan_menu": "Pesan via WhatsApp"
+                  "ui_pesan_menu": "Pesan via WhatsApp",
+                  "ui_pesan_produk": "Halo Kopi Cemeng! Saya mau pesan {menu}. Apakah masih tersedia?"
                 },
                 "assets": {
                   "image_001": "assets/media/assets/photos/afterglow.jpg",

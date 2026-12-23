@@ -1,6 +1,5 @@
 export const fieldNames = {
   "price": "price",
-  "categoryLabel": "categoryLabel",
   "name": "name",
   "notes": "notes",
   "days": "days",

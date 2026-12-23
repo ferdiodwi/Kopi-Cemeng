@@ -70,6 +70,7 @@ export const copyFields = {
   "ui_menu_kosong": "ui_menu_kosong",
   "ui_reset_menu": "ui_reset_menu",
   "ui_pesan_menu": "ui_pesan_menu",
+  "ui_pesan_produk": "ui_pesan_produk",
   "ui_semua": "ui_semua",
   "ui_kopi": "ui_kopi",
   "ui_minuman": "ui_minuman",

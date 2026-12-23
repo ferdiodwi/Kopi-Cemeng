@@ -18,10 +18,20 @@ export const business = {
 
 export type MenuCategory = "coffee" | "drinks" | "food";
 
+export type MenuGroup = {
+  id: string;
+  label: string;
+  sheet: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
 export type Product = {
   id: string;
   name: string;
-  categoryLabel: string;
+  groupId: string;
   notes: string;
   price: number | null;
   category: MenuCategory;

@@ -13,7 +13,7 @@ import { MenuPhoto } from "../ui/MenuPhoto";
 import { MenuArt } from "../ui/MenuArt";
 
 export function Collection() {
-  const { business, products, copy, copySlot, dataSlot } = useLandingContent();
+  const { business, menuGroups, products, copy, copySlot, dataSlot } = useLandingContent();
   const categories = [
     { id: ui.key_all, label: copy.ui_semua },
     { id: ui.key_coffee, label: copy.ui_kopi },
@@ -25,17 +25,17 @@ export function Collection() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const selected = products.find(product => product.id === selectedId);
+  const selectedGroup = menuGroups.find(group => group.id === selected?.groupId);
   const terms = query.trim().toLowerCase().split(/\s+/);
-  const groups = new Map<string, Product[]>();
-
-  for (const product of products) {
-    if (category !== ui.key_all && category !== product.category) continue;
-    const text = [product.name, product.categoryLabel, product.notes].join(" ").toLowerCase();
-    if (!terms.every(term => text.includes(term))) continue;
-    const list = groups.get(product.categoryLabel);
-    if (list) list.push(product);
-    else groups.set(product.categoryLabel, [product]);
-  }
+  const groups = menuGroups.map(group => {
+    const items = products.filter(product => {
+      if (product.groupId !== group.id) return false;
+      if (category !== ui.key_all && category !== product.category) return false;
+      const text = [product.name, group.label, product.notes].join(" ").toLowerCase();
+      return terms.every(term => text.includes(term));
+    });
+    return { group, items };
+  }).filter(({ items }) => items.length > 0);
 
   function showProduct(product: Product) {
     setSelectedId(product.id);
@@ -44,7 +44,7 @@ export function Collection() {
 
   function orderUrl(product: Product) {
     const url = new URL(business.whatsappUrl);
-    url.searchParams.set("text", `Halo Kopi Cemeng! Saya mau pesan ${product.name}. Apakah masih tersedia?`);
+    url.searchParams.set(ui.key_whatsapp_text, copy.ui_pesan_produk.replace(ui.key_menu_placeholder, () => product.name));
     return url.href;
   }
 
@@ -69,14 +69,14 @@ export function Collection() {
         ))}
       </div>
       <div className="product-grid" data-reveal data-searching={!!query.trim()}>
-        {[...groups].map(([label, items]) => (
-          <div className="menu-group" key={category + label} data-group={label}>
+        {groups.map(({ group, items }) => (
+          <div className="menu-group" key={category + group.id} data-group={group.id}>
             <div className="menu-group-heading">
-              <h3 {...dataSlot(items[0], fieldNames.categoryLabel)}>{label}</h3>
-              <MenuPhoto label={label} />
+              <h3 {...dataSlot(group, fieldNames.label)}>{group.label}</h3>
+              <MenuPhoto group={group} />
             </div>
             {items.map(product => (
-              <button className="product-card" type="button" key={product.id} aria-haspopup="dialog"
+              <button className="product-card" type="button" key={product.id} aria-haspopup={ui.key_dialog}
                 onClick={() => showProduct(product)}>
                 <span className="product-copy">
                   <span {...dataSlot(product, fieldNames.name)}>{product.name}</span>
@@ -90,10 +90,10 @@ export function Collection() {
           </div>
         ))}
       </div>
-      {groups.size === 0 && (
+      {groups.length === 0 && (
         <div className="menu-empty" role="status">
-          <p>{copy.ui_menu_kosong}</p>
-          <button type="button" className="text-link" onClick={() => { setQuery(""); setCategory(ui.key_all); }}>
+          <p {...copySlot(copyFields.ui_menu_kosong)}>{copy.ui_menu_kosong}</p>
+          <button type="button" className="text-link" {...copySlot(copyFields.ui_reset_menu)} onClick={() => { setQuery(""); setCategory(ui.key_all); }}>
             {copy.ui_reset_menu}
           </button>
         </div>
@@ -110,7 +110,7 @@ export function Collection() {
           {selected && (
             <div className="dialog-copy">
               <MenuArt category={selected.category} />
-              <p className="eyebrow" {...dataSlot(selected, fieldNames.categoryLabel)}>{selected.categoryLabel}</p>
+              {selectedGroup && <p className="eyebrow" {...dataSlot(selectedGroup, fieldNames.label)}>{selectedGroup.label}</p>}
               <h2 id="product-dialog-title" {...dataSlot(selected, fieldNames.name)}>{selected.name}</h2>
               {selected.notes && <p {...dataSlot(selected, fieldNames.notes)}>{selected.notes}</p>}
               {selected.price !== null && <strong {...dataSlot(selected, fieldNames.price)}>{formatPrice(selected.price)}</strong>}
